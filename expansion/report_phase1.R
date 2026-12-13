@@ -64,7 +64,8 @@ phase_fig <- function(k, m, n, file) {
   for (i in seq_len(nr)) for (j in seq_along(Ts)) { r <- x[iD == lab$iD[i] & T == Ts[j]]; if (!nrow(r)) next
     rect(j - .48, i - .45, j + .48, i + .45, col = cols[[r$class]], border = NA)
     text(j, i, sprintf("%+.2f", 1000 * r$mean), cex = .7) }
-  legend("topright", inset = c(0, -.06), xpd = TRUE, horiz = TRUE, fill = cols, legend = names(cols), bty = "n", cex = .8)
+  # Keep the legend in the blank strip between the title and the heatmap.
+  legend("top", inset = c(0, -.025), xpd = TRUE, horiz = TRUE, fill = cols, legend = names(cols), bty = "n", cex = .8)
   dev.off()
 }
 for (n in NS) for (m in c("fz99", "log")) for (k in c("DT - FT", "XT - FT", "DE - FE"))
