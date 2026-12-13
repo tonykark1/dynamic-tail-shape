@@ -1,0 +1,67 @@
+{
+  "started": "2026-12-04T05:18:49",
+  "driver_pid": 2540,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished with failures",
+  "stages": {
+    "J-joint": {
+      "total": 26,
+      "done": 23,
+      "failed": 3,
+      "seconds": 2561.8976287841797,
+      "started": "2026-12-04T05:18:49",
+      "eta_stage": "2026-12-04T05:29",
+      "finished": "2026-12-04T05:29:50"
+    },
+    "Q-pooled": {
+      "total": 26,
+      "done": 23,
+      "failed": 3,
+      "seconds": 284.2397463321686,
+      "started": "2026-12-04T05:29:50",
+      "eta_stage": "2026-12-04T05:31",
+      "finished": "2026-12-04T05:31:10"
+    }
+  },
+  "failures": [
+    {
+      "stage": "J-joint",
+      "task": "joint-2003",
+      "exit": 1
+    },
+    {
+      "stage": "J-joint",
+      "task": "joint-2002",
+      "exit": 1
+    },
+    {
+      "stage": "J-joint",
+      "task": "joint-2001",
+      "exit": 1
+    },
+    {
+      "stage": "Q-pooled",
+      "task": "pooled-2003",
+      "exit": 1
+    },
+    {
+      "stage": "Q-pooled",
+      "task": "pooled-2002",
+      "exit": 1
+    },
+    {
+      "stage": "Q-pooled",
+      "task": "pooled-2001",
+      "exit": 1
+    }
+  ],
+  "running": {},
+  "version": "v3",
+  "requested": [
+    "J",
+    "Q"
+  ],
+  "updated": "2026-12-04T05:31:10",
+  "finished": "2026-12-04T05:31:10"
+}

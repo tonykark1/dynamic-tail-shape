@@ -1,0 +1,11 @@
+symbol,year,min_sigma,zero_train,reason
+HUBB,1995,2.34069890519926e-08,0.947,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+HUBB,1996,2.03352789674483e-08,0.731,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+HUBB,1997,2.46803001490525e-08,0.505,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2013,2.42451699485492e-08,0.886,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2014,2.9003390418105e-08,0.822,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2015,3.18946238849208e-08,0.788,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2016,9.4256200989209e-05,0.779,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2017,2.66889368268696e-08,0.796,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2018,3.07525251961822e-08,0.795,degenerate GJR volatility forecast (< 0.05% per day): stale price history
+SW,2019,3.45608957300309e-08,0.74,degenerate GJR volatility forecast (< 0.05% per day): stale price history

@@ -1,0 +1,9 @@
+symbol,year,min_sigma,zero_train,reason
+BESI.AS,2003,2.7340433469982,0.102,stale prices (> 10% zero returns in training window)
+SHELL.AS,2004,5.96792218620073,0.149,stale prices (> 10% zero returns in training window)
+BESI.AS,2006,1.31140261164238,0.113,stale prices (> 10% zero returns in training window)
+BESI.AS,2008,1.40107502659725,0.119,stale prices (> 10% zero returns in training window)
+BESI.AS,2009,1.34744797052909,0.125,stale prices (> 10% zero returns in training window)
+BESI.AS,2010,1.44107132880222,0.129,stale prices (> 10% zero returns in training window)
+BESI.AS,2011,1.37144441834088,0.119,stale prices (> 10% zero returns in training window)
+BESI.AS,2012,1.36610232844188,0.105,stale prices (> 10% zero returns in training window)

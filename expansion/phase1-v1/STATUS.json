@@ -1,0 +1,55 @@
+{
+  "started": "2026-12-11T20:09:26",
+  "driver_pid": 33448,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "P-population": {
+      "total": 18,
+      "done": 18,
+      "failed": 0,
+      "seconds": 103.58100175857544,
+      "started": "2026-12-11T20:09:26",
+      "eta_stage": "2026-12-11T20:09",
+      "finished": "2026-12-11T20:09:56"
+    },
+    "A-simulate": {
+      "total": 1800,
+      "done": 1800,
+      "failed": 0,
+      "seconds": 193570.1096379757,
+      "started": "2026-12-11T20:09:56",
+      "eta_stage": "2026-12-12T09:36",
+      "finished": "2026-12-12T09:36:50"
+    },
+    "B-simulate": {
+      "total": 72,
+      "done": 72,
+      "failed": 0,
+      "seconds": 7207.493752002716,
+      "started": "2026-12-12T09:36:50",
+      "eta_stage": "2026-12-12T10:07",
+      "finished": "2026-12-12T10:07:02"
+    },
+    "R-report": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 9.835194110870361,
+      "started": "2026-12-12T10:07:02",
+      "eta_stage": "2026-12-12T10:07",
+      "finished": "2026-12-12T10:07:12"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "phase1",
+  "requested": [
+    "P",
+    "A",
+    "B",
+    "R"
+  ],
+  "updated": "2026-12-12T10:07:12"
+}

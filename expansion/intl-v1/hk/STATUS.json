@@ -1,0 +1,120 @@
+{
+  "started": "2026-12-04T09:06:34",
+  "driver_pid": 20864,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished with failures",
+  "stages": {
+    "0-download": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 67.96828126907349,
+      "started": "2026-12-04T09:06:34",
+      "eta_stage": "2026-12-04T09:07",
+      "finished": "2026-12-04T09:07:42"
+    },
+    "A-volatility": {
+      "total": 15,
+      "done": 15,
+      "failed": 0,
+      "seconds": 428.8608121871948,
+      "started": "2026-12-04T09:07:42",
+      "eta_stage": "2026-12-04T09:09",
+      "finished": "2026-12-04T09:09:37"
+    },
+    "A2-collect": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 1.9431521892547607,
+      "started": "2026-12-04T09:09:37",
+      "eta_stage": "2026-12-04T09:09",
+      "finished": "2026-12-04T09:09:39"
+    },
+    "A3-screen": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 0.707974910736084,
+      "started": "2026-12-04T09:09:39",
+      "eta_stage": "2026-12-04T09:09",
+      "finished": "2026-12-04T09:09:39"
+    },
+    "B-score": {
+      "total": 52,
+      "done": 40,
+      "failed": 12,
+      "seconds": 360.2685205936432,
+      "started": "2026-12-04T09:09:39",
+      "eta_stage": "2026-12-04T09:11",
+      "finished": "2026-12-04T09:11:11"
+    }
+  },
+  "failures": [
+    {
+      "stage": "B-score",
+      "task": "2006-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2006-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2005-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2005-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2003-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2004-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2004-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2003-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-ewma",
+      "exit": 1
+    }
+  ],
+  "running": {},
+  "updated": "2026-12-04T09:11:11",
+  "universe_ok": 85,
+  "finished": "2026-12-04T09:11:11"
+}

@@ -1,0 +1,59 @@
+{
+  "started": "2026-12-04T23:40:53",
+  "driver_pid": 10184,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "0-download": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 41.68224835395813,
+      "started": "2026-12-04T23:40:53",
+      "eta_stage": "2026-12-04T23:41",
+      "finished": "2026-12-04T23:41:35"
+    },
+    "A-volatility": {
+      "total": 9,
+      "done": 9,
+      "failed": 0,
+      "seconds": 333.1713674068451,
+      "started": "2026-12-04T23:41:35",
+      "eta_stage": "2026-12-04T23:43",
+      "finished": "2026-12-04T23:43:03"
+    },
+    "A2-collect": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 1.7105963230133057,
+      "started": "2026-12-04T23:43:03",
+      "eta_stage": "2026-12-04T23:43",
+      "finished": "2026-12-04T23:43:05"
+    },
+    "A3-screen": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 0.8009634017944336,
+      "started": "2026-12-04T23:43:05",
+      "eta_stage": "2026-12-04T23:43",
+      "finished": "2026-12-04T23:43:06"
+    },
+    "B-score": {
+      "total": 52,
+      "done": 52,
+      "failed": 0,
+      "seconds": 383.602251291275,
+      "started": "2026-12-04T23:43:06",
+      "eta_stage": "2026-12-04T23:44",
+      "finished": "2026-12-04T23:44:45"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "updated": "2026-12-04T23:44:45",
+  "universe_ok": 50,
+  "finished": "2026-12-04T23:44:45"
+}

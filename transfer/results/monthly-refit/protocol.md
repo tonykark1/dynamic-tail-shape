@@ -1,0 +1,3 @@
+# Monthly refitting on real returns
+
+Compare the frozen fixed-Student-t baseline against monthly shape-only refitting and monthly joint scale-and-shape refitting. Start each evaluation month using the immediately preceding number of observations in the original training sample. Preserve the existing GJR-GARCH-t solver sequence, acceptance constraints and standardization, and fit the innovation shape separately by standardized likelihood. Apply the fitted parameters and lagged variance recursion over the following month. Keep all solver attempts and use common successful dates and equities in the three-way comparison. Summarize missing fit coverage separately. The previously exposed historical window supports exploratory comparison.

@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-04T05:31:10",
+  "driver_pid": 43148,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished with failures",
+  "stages": {
+    "0-download": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 186.44307923316956,
+      "started": "2026-12-04T05:31:10",
+      "eta_stage": "2026-12-04T05:34",
+      "finished": "2026-12-04T05:34:16"
+    },
+    "A-volatility": {
+      "total": 38,
+      "done": 38,
+      "failed": 0,
+      "seconds": 2093.712861776352,
+      "started": "2026-12-04T05:34:16",
+      "eta_stage": "2026-12-04T05:43",
+      "finished": "2026-12-04T05:43:37"
+    },
+    "A2-collect": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 7.1514809131622314,
+      "started": "2026-12-04T05:43:37",
+      "eta_stage": "2026-12-04T05:43",
+      "finished": "2026-12-04T05:43:44"
+    },
+    "A3-screen": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 1.1571972370147705,
+      "started": "2026-12-04T05:43:44",
+      "eta_stage": "2026-12-04T05:43",
+      "finished": "2026-12-04T05:43:45"
+    },
+    "B-score": {
+      "total": 52,
+      "done": 46,
+      "failed": 6,
+      "seconds": 1718.7538237571716,
+      "started": "2026-12-04T05:43:45",
+      "eta_stage": "2026-12-04T05:51",
+      "finished": "2026-12-04T05:51:02"
+    }
+  },
+  "failures": [
+    {
+      "stage": "B-score",
+      "task": "2003-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2003-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-ewma",
+      "exit": 1
+    }
+  ],
+  "running": {},
+  "updated": "2026-12-04T05:51:02",
+  "universe_ok": 224,
+  "finished": "2026-12-04T05:51:02"
+}

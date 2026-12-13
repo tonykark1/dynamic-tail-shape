@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-01T20:36:12",
+  "driver_pid": 29764,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "R-report-pooled": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 64.35355639457703,
+      "started": "2026-12-01T20:36:12",
+      "eta_stage": "2026-12-01T20:37",
+      "finished": "2026-12-01T20:37:17"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "v3",
+  "requested": [
+    "R"
+  ],
+  "updated": "2026-12-01T20:37:17",
+  "finished": "2026-12-01T20:37:17"
+}

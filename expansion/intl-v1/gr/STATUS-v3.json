@@ -1,0 +1,36 @@
+{
+  "started": "2026-12-03T21:22:22",
+  "driver_pid": 10452,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "J-joint": {
+      "total": 26,
+      "done": 26,
+      "failed": 0,
+      "seconds": 2474.079098701477,
+      "started": "2026-12-03T21:22:22",
+      "eta_stage": "2026-12-03T21:32",
+      "finished": "2026-12-03T21:32:57"
+    },
+    "Q-pooled": {
+      "total": 26,
+      "done": 26,
+      "failed": 0,
+      "seconds": 486.0416386127472,
+      "started": "2026-12-03T21:32:57",
+      "eta_stage": "2026-12-03T21:35",
+      "finished": "2026-12-03T21:35:03"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "v3",
+  "requested": [
+    "J",
+    "Q"
+  ],
+  "updated": "2026-12-03T21:35:03",
+  "finished": "2026-12-03T21:35:03"
+}

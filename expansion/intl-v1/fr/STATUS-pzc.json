@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-09T23:44:15",
+  "driver_pid": 37140,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "E-pzc": {
+      "total": 23,
+      "done": 23,
+      "failed": 0,
+      "seconds": 893.0109009742737,
+      "started": "2026-12-09T23:44:15",
+      "eta_stage": "2026-12-09T23:48",
+      "finished": "2026-12-09T23:48:05"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "pzc",
+  "requested": [
+    "E"
+  ],
+  "updated": "2026-12-09T23:48:05",
+  "finished": "2026-12-09T23:48:05"
+}

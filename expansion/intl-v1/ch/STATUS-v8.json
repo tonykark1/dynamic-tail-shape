@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-05T16:30:51",
+  "driver_pid": 16132,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "D-tune": {
+      "total": 26,
+      "done": 26,
+      "failed": 0,
+      "seconds": 1698.9787015914917,
+      "started": "2026-12-05T16:30:51",
+      "eta_stage": "2026-12-05T16:38",
+      "finished": "2026-12-05T16:38:10"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "v8",
+  "requested": [
+    "D"
+  ],
+  "updated": "2026-12-05T16:38:10",
+  "finished": "2026-12-05T16:38:10"
+}

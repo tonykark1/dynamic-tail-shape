@@ -1,0 +1,2 @@
+max score error 3.073091e-09 estimated A,B 0.8352404 0.5038259 test shape correlation 0.9773949 test log density gain 0.0001265306 
+Independent VaR and ES quadrature and rolling/feature forecast timing passed

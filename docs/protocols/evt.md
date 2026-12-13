@@ -1,0 +1,2 @@
+# Tail-only comparator, predeclared before fitting
+Fit a downside generalized Pareto excess distribution to each asset's standardized GJR training losses above its 90th percentile. Use empirical training exceedance mass and constrained maximum likelihood with shape between -0.45 and 0.80 (finite ES). Keep scale forecasts fixed. Evaluate 97.5% and 99% FZ0, exceedances and identification residuals. This tail-only benchmark provides neither a full density score nor a portfolio simulator. Compare as a secondary diagnostic.

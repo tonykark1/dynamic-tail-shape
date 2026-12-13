@@ -1,0 +1,45 @@
+{
+  "started": "2026-12-10T01:16:08",
+  "driver_pid": 5044,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "P-population": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 4.316298484802246,
+      "started": "2026-12-10T01:16:08",
+      "eta_stage": "2026-12-10T01:16",
+      "finished": "2026-12-10T01:16:13"
+    },
+    "S-simulate": {
+      "total": 720,
+      "done": 720,
+      "failed": 0,
+      "seconds": 13945.924224615097,
+      "started": "2026-12-10T01:16:13",
+      "eta_stage": "2026-12-10T02:14",
+      "finished": "2026-12-10T02:14:20"
+    },
+    "R-report": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 0.35660576820373535,
+      "started": "2026-12-10T02:14:20",
+      "eta_stage": "2026-12-10T02:14",
+      "finished": "2026-12-10T02:14:20"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "oracle-pilot",
+  "requested": [
+    "P",
+    "S",
+    "R"
+  ],
+  "updated": "2026-12-10T02:14:20"
+}

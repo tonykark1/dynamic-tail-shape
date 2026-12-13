@@ -1,0 +1,13 @@
+symbol,year,min_sigma,zero_train,reason
+SHEL.L,2001,1.79955255037271e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+SHEL.L,2003,2.21430826916261e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+SHEL.L,2004,2.89874651579057e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+PCT.L,2001,1.21907186127383,0.11,stale prices (> 10% zero returns in training window)
+INF.L,2003,1.50435943981681,0.266,stale prices (> 10% zero returns in training window)
+HSX.L,2004,2.17796163238663,0.167,stale prices (> 10% zero returns in training window)
+HSX.L,2005,2.04069631419566,0.156,stale prices (> 10% zero returns in training window)
+PCT.L,2005,0.442521849422187,0.123,stale prices (> 10% zero returns in training window)
+HSX.L,2006,1.46810060210359,0.126,stale prices (> 10% zero returns in training window)
+PCT.L,2006,0.489127466798711,0.148,stale prices (> 10% zero returns in training window)
+PCT.L,2007,0.578763824102296,0.145,stale prices (> 10% zero returns in training window)
+PCT.L,2008,0.685574313639995,0.125,stale prices (> 10% zero returns in training window)

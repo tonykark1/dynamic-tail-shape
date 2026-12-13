@@ -1,0 +1,8 @@
+('predictable', 'constant') 1000 log-score difference +0.000000000
+('predictable', 'lstm') 1000 log-score difference +0.001518222
+('predictable', 'rolling') 1000 log-score difference -0.000719760
+('stationary', 'constant') 1000 log-score difference +0.000000000
+('stationary', 'lstm') 1000 log-score difference +0.000003689
+('stationary', 'rolling') 1000 log-score difference -0.000307041
+All 6,000 saved PITs and publication chronology verified. Max PIT difference 2.3592239273284576e-15
+Source SHA256 36d98968e56e3e2d8921a2840f18f8e1b9770539e3d59b5df4b13b550327ccfd

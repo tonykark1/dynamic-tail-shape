@@ -1,0 +1,3 @@
+# Empirical risk-objective GAS benchmark
+
+Freeze the 61-name roster, shared GJR paths, fixed Student-t offsets, GAS parameter bounds and split dates. Train the two pooled GAS coefficients with (1-w) mean standardized NLL plus w mean return-scale 99% FZ0 for w=0, 0.5, 1. Use both existing starts and the nested zero-update candidate. Select only by validation 99% FZ0, with listed-order tie breaking. Score the selected candidate historically against fixed, rolling-250, ordinary GAS and regularized GAS using paired date-block intervals. The historical evaluation window has prior project exposure. This is an exploratory comparison.

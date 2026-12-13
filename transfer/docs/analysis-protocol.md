@@ -1,0 +1,9 @@
+# Exploratory real-data analysis
+
+Compare forecast losses on each matched stock and date. Average paired losses across stocks first, then resample contiguous 20-session and 40-session blocks of those daily means. Existing archival dates have been used elsewhere in the project. Observations outside the ten-stock discovery sample provide exploratory cross-sectional evidence.
+
+Construct equity characteristics exclusively from the original training period. Use a leave-one-out equal-weight cohort return as an internal beta proxy. Use sample downside semideviation around zero, skewness, excess kurtosis and share of returns beyond three training standard deviations. Report fitted volatility-path lag-one correlation separately from parametric GARCH persistence. Report estimation uncertainty using training-period date blocks when supported.
+
+Define volatility levels using terciles of the training-period cross-sectional mean forecast volatility. Use values observed through the previous session for level and direction. Treat February 20 to June 30, 2020 and calendar 2022 as descriptive stress windows. Separately flag realized stock returns beyond three training standard deviations for descriptive event attribution.
+
+An exploratory selector uses only M1 fixed, M2 rolling-250 and M3 GAS. For each filter, classify each stock's previous-session forecast volatility as high or low relative to its own training median. Inside each stock and regime, select the lowest mean validation 99% FZ0. Use fixed tails for ties or cells with fewer than 100 validation observations. Freeze all rules at the end of validation, then apply them to the matched real test dates. Compare the selector against always using fixed tails. Report all filters with paired calendar-block intervals. These results cannot certify future performance on an untouched market interval.

@@ -1,0 +1,9 @@
+# Limitations
+
+- A retrospective sample can be chronologically out of sample without being a fresh holdout. The securities are a fixed selected cohort and represent neither a historical index nor a delisting-complete universe.
+- Fixed volatility parameters aid a controlled shape comparison. Regime drift in those nuisance estimates can favor a dynamic shape model even if structural shape is constant. Synthetic tests include an omitted-volatility case and an omitted-skew case. The common scale experiment is distinct from full joint re-estimation of scale and shape.
+- The six synthetic cases have four seeds each. Differences summarize these designs, and are weak evidence about broader classes. In the omitted-scale scenario its oracle is a diagnostic and uses a latent scale unavailable to a real forecaster.
+- Raw-return log density, individual VaR/ES and portfolio VaR/ES are separate targets. Ten assets do not create ten independent market dates. The date bootstrap preserves cross-sectional dependence but finite blocks can miss persistent regime effects. Secondary comparisons are exploratory and use no multiplicity adjustment. Independence-test asymptotic p-values are suppressed for sparse transition tables.
+- The neural experiment is one small architecture and training seed. A validation optimum at the epoch cap leaves optimization unsettled. There is no general comparison of neural architecture families.
+- Student-t shape can approach its numerical bounds and responds to omitted asymmetry and scale. Longer histories and a better density fit alone cannot identify the mechanism.
+- The portfolio grid is a numerical and economic diagnostic with 20 market dates. Continuous verification at 97.5% or 99%, prospective validation, joint scale/shape estimation and EGARCH robustness remain separate work.

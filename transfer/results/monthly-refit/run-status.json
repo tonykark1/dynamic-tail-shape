@@ -1,0 +1,236 @@
+{
+  "key": "377e37b4e08ccf21d5ceb1bcb74162cf84df6db49b717f5235fabeba7ee7ba7e",
+  "path": "monthly-refit-v1/377e37b4e08c",
+  "wall_seconds": 254.34683589998167,
+  "stages": [
+    {
+      "chunk": 0,
+      "status": 0,
+      "seconds": 83.31615289999172,
+      "assets": [
+        "ADBE",
+        "ADSK",
+        "AEP"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 1,
+      "status": 0,
+      "seconds": 83.0994764000643,
+      "assets": [
+        "AFL",
+        "AME",
+        "AMZN"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 2,
+      "status": 0,
+      "seconds": 86.86535410000943,
+      "assets": [
+        "ARE",
+        "AVGO",
+        "BAC"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 3,
+      "status": 0,
+      "seconds": 85.38175209995825,
+      "assets": [
+        "BKNG",
+        "BRK.B",
+        "BRO"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 4,
+      "status": 0,
+      "seconds": 92.67408039991278,
+      "assets": [
+        "CAT",
+        "CHRW",
+        "COST"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 5,
+      "status": 0,
+      "seconds": 84.06163279991597,
+      "assets": [
+        "CRM",
+        "CSCO",
+        "DTE"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 6,
+      "status": 0,
+      "seconds": 98.62445570004638,
+      "assets": [
+        "EG",
+        "ETR",
+        "EXPD"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 7,
+      "status": 0,
+      "seconds": 84.65030119998846,
+      "assets": [
+        "GOOGL",
+        "GPN",
+        "GS"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 8,
+      "status": 0,
+      "seconds": 85.31429670006037,
+      "assets": [
+        "HAS",
+        "HUBB",
+        "IDXX"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 9,
+      "status": 0,
+      "seconds": 84.91582769993693,
+      "assets": [
+        "INTU",
+        "ISRG",
+        "LLY"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 10,
+      "status": 0,
+      "seconds": 84.53171070001554,
+      "assets": [
+        "LYV",
+        "MA",
+        "MCO"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 11,
+      "status": 0,
+      "seconds": 78.75079819990788,
+      "assets": [
+        "MDT",
+        "MRK",
+        "MU"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 12,
+      "status": 0,
+      "seconds": 85.93085659993812,
+      "assets": [
+        "NEE",
+        "NKE",
+        "NOC"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 13,
+      "status": 0,
+      "seconds": 76.85208869993221,
+      "assets": [
+        "ODFL",
+        "PAYX",
+        "PEP"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 14,
+      "status": 0,
+      "seconds": 85.63855899998453,
+      "assets": [
+        "PFE",
+        "PG",
+        "PGR"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 15,
+      "status": 0,
+      "seconds": 81.39639190002345,
+      "assets": [
+        "PNW",
+        "PSX",
+        "QCOM"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 16,
+      "status": 0,
+      "seconds": 84.34438310004771,
+      "assets": [
+        "REGN",
+        "RJF",
+        "SBAC"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 17,
+      "status": 0,
+      "seconds": 75.7139108000556,
+      "assets": [
+        "SYY",
+        "TMO",
+        "TSLA"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 18,
+      "status": 0,
+      "seconds": 86.11261979991104,
+      "assets": [
+        "TSN",
+        "TXN",
+        "V"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 19,
+      "status": 0,
+      "seconds": 80.95710030000191,
+      "assets": [
+        "WAB",
+        "WFC",
+        "WM"
+      ],
+      "reused": false
+    },
+    {
+      "chunk": 20,
+      "status": 0,
+      "seconds": 27.47643939999398,
+      "assets": [
+        "WSM"
+      ],
+      "reused": false
+    }
+  ]
+}

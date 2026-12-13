@@ -1,0 +1,3 @@
+# Secondary portfolio precision pilot
+
+Estimate one Gaussian copula from the fixed-shape validation PITs under GJR. Apply 10% identity shrinkage to the correlation. Freeze the same matrix for every marginal model and date. Equal weight with simple-return aggregation from percentage log returns. Select the first test session and every 80th thereafter, up to 20 dates. Use shared Gaussian PIT draws for each marginal model, two independent seed banks and 32 chunks of 10,000 draws per bank, with no repeats over the cap. Thresholds: individual VaR SE at most 0.02 pp, ES SE at most 0.03 pp, paired mean FZ0 SE at most 0.005. Keep every diagnostic failure. The small date grid is for feasibility and cannot establish portfolio forecasting value.

@@ -1,0 +1,40 @@
+{
+  "started": "2026-12-01T01:37:32",
+  "driver_pid": 34512,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "A-volatility": {
+      "total": 0,
+      "done": 0,
+      "failed": 0,
+      "seconds": 0.0,
+      "started": "2026-12-01T01:37:32",
+      "finished": "2026-12-01T01:37:32"
+    },
+    "B-score": {
+      "total": 20,
+      "done": 20,
+      "failed": 0,
+      "seconds": 1479.8291907310486,
+      "started": "2026-12-01T01:37:32",
+      "eta_stage": "2026-12-01T01:44",
+      "finished": "2026-12-01T01:44:01"
+    },
+    "C-report": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 160.2346544265747,
+      "started": "2026-12-01T01:44:01",
+      "eta_stage": "2026-12-01T01:46",
+      "finished": "2026-12-01T01:46:42"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "universe_ok": 489,
+  "updated": "2026-12-01T01:46:42",
+  "finished": "2026-12-01T01:46:42"
+}

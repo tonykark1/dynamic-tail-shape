@@ -1,0 +1,16 @@
+cff-version: "1.2.0"
+message: "If you use this work, please cite the working paper."
+title: "dynamic-tail-shape"
+type: software
+authors:
+  - given-names: "Antonios"
+    family-names: "Karkantzelis"
+preferred-citation:
+  type: unpublished
+  title: "Better densities, worse tails: does time-varying Student-t shape improve equity VaR and expected shortfall?"
+  authors:
+    - given-names: "Antonios"
+      family-names: "Karkantzelis"
+  year: 2026
+  month: 12
+  notes: "Working paper draft."

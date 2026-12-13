@@ -1,0 +1,9 @@
+symbol,year,min_sigma,zero_train,reason
+QIA.DE,2004,6.49759235326732e-06,,degenerate GJR volatility forecast (< 0.05% per day)
+QIA.DE,2005,2.13802010695569e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+QIA.DE,2007,0.000499917636132166,,degenerate GJR volatility forecast (< 0.05% per day)
+FRE.DE,2003,2.82527339534264,0.159,stale prices (> 10% zero returns in training window)
+MRK.DE,2003,1.77478119768237,0.111,stale prices (> 10% zero returns in training window)
+RHM.DE,2003,1.52941784967201,0.194,stale prices (> 10% zero returns in training window)
+RHM.DE,2004,1.2259476656457,0.16,stale prices (> 10% zero returns in training window)
+RHM.DE,2005,1.06176301535047,0.135,stale prices (> 10% zero returns in training window)

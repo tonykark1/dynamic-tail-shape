@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-04T05:15:29",
+  "driver_pid": 38972,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished with failures",
+  "stages": {
+    "0-download": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 26.70709252357483,
+      "started": "2026-12-04T05:15:29",
+      "eta_stage": "2026-12-04T05:15",
+      "finished": "2026-12-04T05:15:56"
+    },
+    "A-volatility": {
+      "total": 5,
+      "done": 5,
+      "failed": 0,
+      "seconds": 248.1117684841156,
+      "started": "2026-12-04T05:15:56",
+      "eta_stage": "2026-12-04T05:17",
+      "finished": "2026-12-04T05:17:46"
+    },
+    "A2-collect": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 1.2887115478515625,
+      "started": "2026-12-04T05:17:46",
+      "eta_stage": "2026-12-04T05:17",
+      "finished": "2026-12-04T05:17:48"
+    },
+    "A3-screen": {
+      "total": 1,
+      "done": 1,
+      "failed": 0,
+      "seconds": 0.6829972267150879,
+      "started": "2026-12-04T05:17:48",
+      "eta_stage": "2026-12-04T05:17",
+      "finished": "2026-12-04T05:17:48"
+    },
+    "B-score": {
+      "total": 52,
+      "done": 46,
+      "failed": 6,
+      "seconds": 238.981791973114,
+      "started": "2026-12-04T05:17:48",
+      "eta_stage": "2026-12-04T05:18",
+      "finished": "2026-12-04T05:18:49"
+    }
+  },
+  "failures": [
+    {
+      "stage": "B-score",
+      "task": "2003-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2003-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2002-ewma",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-gjr",
+      "exit": 1
+    },
+    {
+      "stage": "B-score",
+      "task": "2001-ewma",
+      "exit": 1
+    }
+  ],
+  "running": {},
+  "updated": "2026-12-04T05:18:49",
+  "universe_ok": 30,
+  "finished": "2026-12-04T05:18:49"
+}

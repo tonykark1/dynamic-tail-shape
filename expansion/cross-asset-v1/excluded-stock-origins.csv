@@ -1,0 +1,4 @@
+symbol,year,min_sigma,zero_train,reason
+MBB,2021,0.0477636956463197,,degenerate GJR volatility forecast (< 0.05% per day)
+MBB,2023,0.0465726969557062,,degenerate GJR volatility forecast (< 0.05% per day)
+MBB,2024,0.0399856363663084,,degenerate GJR volatility forecast (< 0.05% per day)

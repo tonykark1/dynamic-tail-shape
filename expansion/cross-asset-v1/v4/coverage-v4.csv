@@ -1,0 +1,7 @@
+asset_class,instruments,instrument_years,years
+bond,10,169,20
+crypto,2,13,8
+commodity,12,191,18
+country_equity,31,711,26
+currency,8,118,17
+real_estate,4,80,22

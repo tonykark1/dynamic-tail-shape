@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-05T00:08:59",
+  "driver_pid": 7500,
+  "priority": "BelowNormal",
+  "max_workers": 4,
+  "stage": "finished",
+  "stages": {
+    "C-calib": {
+      "total": 26,
+      "done": 26,
+      "failed": 0,
+      "seconds": 1404.235508441925,
+      "started": "2026-12-05T00:08:59",
+      "eta_stage": "2026-12-05T00:15",
+      "finished": "2026-12-05T00:15:04"
+    }
+  },
+  "failures": [],
+  "running": {},
+  "version": "v7",
+  "requested": [
+    "C"
+  ],
+  "updated": "2026-12-05T00:15:04",
+  "finished": "2026-12-05T00:15:04"
+}

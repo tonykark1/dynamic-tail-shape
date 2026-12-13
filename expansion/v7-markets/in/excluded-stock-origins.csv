@@ -1,0 +1,8 @@
+symbol,year,min_sigma,zero_train,reason
+BAJAJ-AUTO.NS,2009,5.31332953314622e-07,,degenerate GJR volatility forecast (< 0.05% per day)
+NESTLEIND.NS,2009,2.42751879754615e-06,,degenerate GJR volatility forecast (< 0.05% per day)
+BAJAJ-AUTO.NS,2010,3.6588548296499e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+BAJAJ-AUTO.NS,2011,1.90798594840481e-07,,degenerate GJR volatility forecast (< 0.05% per day)
+NESTLEIND.NS,2011,1.96524265058797e-08,,degenerate GJR volatility forecast (< 0.05% per day)
+BAJAJ-AUTO.NS,2012,1.52432100036168e-07,,degenerate GJR volatility forecast (< 0.05% per day)
+EICHERMOT.NS,2001,3.46778904161433,0.105,stale prices (> 10% zero returns in training window)
