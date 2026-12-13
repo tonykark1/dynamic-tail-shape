@@ -1,7 +1,7 @@
 # Provenance
 
-This repository is a consolidated copy of a research project originally built in a Codex workspace,
-`Documents/Codex/2026-11-03/build-the-first-milestone-of-my/` (called "the workspace" below).
+This repository consolidates a research project that was originally developed in a separate local working folder
+(called "the workspace" below).
 Files were **copied, not moved**. The workspace copies stay frozen as the audit trail, and every hash
 recorded in `results/*/manifest.json` refers to them.
 

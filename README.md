@@ -66,4 +66,4 @@ A companion study asks when updating *dependence* (copulas and factor models) im
 
 ## Rights
 
-All rights reserved for original project materials. Third-party materials remain subject to their respective terms.
+Code is released under the [MIT licence](LICENSE), © 2026 Antonios Karkantzelis. Market data and other third-party materials remain subject to their providers' terms.
