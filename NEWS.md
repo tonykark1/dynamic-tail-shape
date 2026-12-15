@@ -24,3 +24,4 @@ First tagged release of the working paper, code and aggregate evidence.
   - Added a quick start (`scripts/quickstart.R`) and a validation findings table.
   - Added a line-coverage check (`scripts/coverage.R`, badge from `docs/coverage.json`).
   - Added the MIT licence.
+  - Added a model card, an independent cross-check of the GJR fit and 99% FZ0 against Python `arch` and `scipy` (`scripts/crosscheck_arch.py`), a "where it breaks" figure and a timing table.

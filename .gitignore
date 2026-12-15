@@ -68,3 +68,6 @@ expansion/ivrv/*.err
 *.err
 *.log
 paper/manuscript.html
+
+# External cross-check: per-day sigma paths reveal returns
+crosscheck/*.local.csv
