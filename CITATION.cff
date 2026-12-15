@@ -2,6 +2,10 @@ cff-version: "1.2.0"
 message: "If you use this work, please cite the working paper."
 title: "dynamic-tail-shape"
 type: software
+version: "0.1.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/tonykark1/dynamic-tail-shape"
 authors:
   - given-names: "Antonios"
     family-names: "Karkantzelis"
