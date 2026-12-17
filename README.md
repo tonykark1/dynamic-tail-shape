@@ -69,6 +69,10 @@ Across 16 equity markets, log scores improved in all 16. The 99% VaR/ES loss ros
 
 [Market estimates](docs/market-results.csv) · [Sample definitions and verification](docs/checks.md)
 
+![Scorecard: GAS against fixed Student-t by market group and loss](presentation/scorecard.png)
+
+The scorecard, a per-market forest plot, the rolling advantage over time, a loss-difference consistency table, a comparison with volatility information and the simulation decomposition are collected in [Presentation exhibits](docs/presentation.md). They use the 17-market v8 panel (1,621 symbols, 7,413,289 matched stock-days, including Greece).
+
 ## How to verify the evidence
 
 - The [frozen protocols](expansion/) record the test criteria and deviations. The US tests use dates that were new to the project, subject to the logged smoke test. The European protocol was frozen before download. The US pooled follow-up and the regulatory-style backtests are retrospective.
@@ -106,7 +110,8 @@ In the known-truth simulation, with 50 assets, dynamic shape loses to fixed shap
 | `transfer/` | Frozen 61-stock replay and monthly volatility attribution |
 | `tests/` | Numerical tests: derivatives, densities, VaR/ES quadrature, parameter recovery |
 | `docs/` | Model specifications, results tables, limitations, provenance, reproducibility |
-| `scripts/` | Price download (`fetch_prices.py`), figures, paper build, release build, quick start, coverage, external cross-check |
+| `scripts/` | Price download (`fetch_prices.py`), figures, presentation exhibits, paper build, release build, quick start, coverage, external cross-check |
+| `presentation/` | Aggregates and figures for the presentation exhibits (`docs/presentation.md`) |
 | `crosscheck/` | Saved result of the `rugarch` against `arch`/`scipy` cross-check (aggregates only) |
 
 ## Reproduce

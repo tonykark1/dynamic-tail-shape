@@ -1,5 +1,9 @@
 # dynamic-tail-shape news
 
+## Unreleased
+
+- Presentation exhibits (`docs/presentation.md`): scorecard, per-market forest plot, rolling advantage with crisis periods shaded, loss-difference consistency table, shape choices against volatility information, and the Phase 1 oracle decomposition. Built from tracked aggregates by `scripts/presentation_figures.py`.
+
 ## 0.1.0 (2026-12-15)
 
 First tagged release of the working paper, code and aggregate evidence.
