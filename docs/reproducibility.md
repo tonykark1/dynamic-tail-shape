@@ -20,7 +20,7 @@ The original runs used Windows 11 with one numerical-library thread per worker.
 The adjusted-price panels come from Yahoo Finance and are not redistributed. To rebuild them, run:
 
 ```powershell
-python scripts/fetch_prices.py               # data/prices-decade-panel.csv (47 symbols; the core study uses 10)
+python scripts/fetch_prices.py               # data/prices-decade-panel.csv (47 symbols, the core study uses 10)
 python scripts/fetch_prices.py --equity100   # also transfer/data/prices-equity100-panel.csv
 ```
 
@@ -49,7 +49,7 @@ python python/package_evidence.py               # docs/portfolio_results.md and 
 
 Starting from the full local archive, each of these commands regenerated every committed CSV, PNG and Markdown output with identical bytes.
 
-## Full re-estimation (slow; writes new checkpoints)
+## Full re-estimation (slow, writes new checkpoints)
 
 ```powershell
 python python/run.py                            # synthetic A–F and real GJR/sGARCH/EWMA workers

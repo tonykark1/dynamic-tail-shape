@@ -75,7 +75,7 @@ def main() -> None:
 
     fig.suptitle("Better densities, worse tails: time-varying Student-t shape on 483 US stocks, 1995–2026",
                  x=.06, ha="left", fontsize=13, weight="bold", color=INK)
-    fig.text(.06, .885, "Difference versus fixed shape on matched stock-days; 95% circular block-bootstrap intervals over dates. "
+    fig.text(.06, .885, "Difference versus fixed shape on matched stock-days, with 95% circular block-bootstrap intervals over dates. "
              "Survivorship applies: today's constituents.", fontsize=8.5, color=MUTED)
     out = ROOT / "paper/figures"; out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "hero.png", dpi=200, facecolor=BG, metadata={"Software": None})

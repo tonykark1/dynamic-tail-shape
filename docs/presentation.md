@@ -3,7 +3,7 @@
 This page collects the headline evidence in the forms used by recent professional forecast-evaluation reports. The scorecard and the per-market forest plot follow the relative-accuracy tables of the Bank of England's forecast evaluation (Macro Technical Paper No. 6, January 2026). The decomposition follows that paper's model-based accounting of forecast error. The consistency table borrows the loss-difference statistics of Goulet Coulombe (2026, arXiv 2605.09712). Every exhibit is retrospective and is rebuilt from tracked aggregates:
 
 ```
-Rscript --vanilla scripts/presentation_data.R      # needs the local v8 stage D files; writes presentation/*.csv
+Rscript --vanilla scripts/presentation_data.R      # needs the local v8 stage D files and writes presentation/*.csv
 python scripts/presentation_figures.py              # figures and the consistency table
 ```
 

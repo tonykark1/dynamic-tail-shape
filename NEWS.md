@@ -16,7 +16,7 @@ First tagged release of the working paper, code and aggregate evidence.
   - Greece.
 - **Joint scale–shape filtering** with pooled update coefficients (v3.1), and the attenuation of the density gain.
 - **Further work on the panels.**
-  - Tuned shape layers with nested validation (v8; 17 equity panels plus ETF/crypto).
+  - Tuned shape layers with nested validation (v8, 17 equity panels plus ETF/crypto).
   - An inference sweep over block lengths, crisis exclusion and weighting.
   - The market-years where tuning kept dynamics.
 - **Benchmarks.**

@@ -43,7 +43,7 @@ def clean(ax, grid_axis="x"):
 
 
 def verdict(measure, est, lo, hi):
-    """+1 dynamic better, -1 dynamic worse, 0 interval includes 0. Log score: higher is better; FZ0: lower is better."""
+    """+1 dynamic better, -1 dynamic worse, 0 interval includes 0. Log score: higher is better. FZ0: lower is better."""
     if lo <= 0 <= hi:
         return 0
     good = est > 0 if measure == "log_density" else est < 0
@@ -123,7 +123,7 @@ def forest():
     fig.text(.01, .965, "Per market: dynamic ν improves the density forecast everywhere, and worsens the 99% tail in most markets",
              weight="bold", fontsize=10.5, color=INK)
     fig.text(.01, .925, "Blue: interval favours GAS. Orange: interval favours fixed. Grey: interval includes 0. "
-             "Number of stocks in brackets; ordered by size.", fontsize=7.8, color=INK2)
+             "Number of stocks in brackets, ordered by size.", fontsize=7.8, color=INK2)
     fig.text(.01, .012, "95% circular-block bootstrap, 20 sessions, 2,000 reps, seed 20261201. Source: presentation/by-market-ci.csv "
              "(v8 stage D, untuned M3_L − M1_L).", fontsize=7, color=INK2)
     fig.subplots_adjust(left=.2, right=.98, top=.83, bottom=.12)
@@ -146,11 +146,11 @@ def rolling():
         ax.plot(r.index, r.values, color=INK, lw=1.2)
         clean(ax, "y")
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: f"{x * 1e3:+.0f}" if x else "0"))
-        ax.text(.005, 1.02, f"{lab}: GAS advantage over fixed ν, 250-session rolling mean (×10⁻³; above 0 = GAS better)",
+        ax.text(.005, 1.02, f"{lab}: GAS advantage over fixed ν, 250-session rolling mean (×10⁻³, above 0 = GAS better)",
                 transform=ax.transAxes, fontsize=8.6, color=INK, weight="bold")
     axes[0].text(pd.Timestamp("2008-12-31"), axes[0].get_ylim()[1], "2008–09", ha="center", va="top", fontsize=7.5, color=INK2)
     axes[0].text(pd.Timestamp("2020-07-01"), axes[0].get_ylim()[1], "2020", ha="center", va="top", fontsize=7.5, color=INK2)
-    fig.text(.01, .965, "Over time: the density gain is positive throughout; the 99% penalty peaks in 2008 and 2020 but is present in most years",
+    fig.text(.01, .965, "Over time: the density gain is positive throughout, while the 99% penalty peaks in 2008 and 2020 but is present in most years",
              weight="bold", fontsize=10.5, color=INK)
     fig.text(.01, .012, "All 17 equity markets pooled by date, equal weight per stock-day. Source: presentation/daily-diff.csv "
              "(v8 stage D, untuned M3_L − M1_L).", fontsize=7, color=INK2)
@@ -231,7 +231,7 @@ def levers():
     ax.set_xlabel("Change in 99% FZ0 loss, ×10⁻³ (left = better)")
     fig.text(.01, .955, "What moves the 99% forecast: volatility information dwarfs every tail-shape choice", weight="bold", fontsize=10.5, color=INK)
     fig.text(.01, .9, "Each change against its own baseline (ML fixed-t, or tuned fixed-t for the tuned row), 95% block-bootstrap intervals, stock-weighted. "
-             "Scopes differ; read magnitudes, not ranks.", fontsize=7.6, color=INK2)
+             "Scopes differ, so read magnitudes, not ranks.", fontsize=7.6, color=INK2)
     fig.text(.01, .015, "Sources: expansion/v8, evt, pzc and ivrv contrasts.csv. PZC dynamic semiparametric models (+0.13 to +0.15) are off the scale.",
              fontsize=7, color=INK2)
     fig.subplots_adjust(left=.34, right=.97, top=.84, bottom=.17)

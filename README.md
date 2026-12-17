@@ -13,8 +13,8 @@ Updating Student-t tail shape improved one-day density forecasts and worsened 99
 | | |
 |---|---|
 | **Purpose** | Test when updating Student-t tail shape (fixed, GAS-updated, or jointly filtered with scale) improves one-day equity VaR/ES forecasts, and where any density gain comes from. |
-| **Intended use** | Research evidence and a reproducible benchmark for model validators and researchers; reference code for GAS shape filtering and FZ0 scoring. |
-| **Out of scope** | Production VaR/ES or regulatory capital (capital figures are ex post proxies); trading signals; horizons beyond one day; portfolio aggregation (descriptive only). |
+| **Intended use** | Research evidence and a reproducible benchmark for model validators and researchers, and reference code for GAS shape filtering and FZ0 scoring. |
+| **Out of scope** | Production VaR/ES or regulatory capital (capital figures are ex post proxies), trading signals, horizons beyond one day, and portfolio aggregation (descriptive only). |
 | **Data** | Daily Yahoo Finance adjusted closes, not redistributed: current constituents of US, European, Asia-Pacific and other equity indices, plus ETFs and crypto. Rolling 1,000-day training windows with yearly origins. |
 | **Key assumptions** | Two-stage design: GJR-GARCH(1,1) or EWMA volatility first, then a unit-variance Student-t shape on standardized residuals. GAS coefficients (A, B) are pooled per panel-year, and parameters are frozen through each test year. |
 | **Known weaknesses** | Survivorship bias (F9). Every model over-breaches at 99% (F8). Some results are retrospective (F10), and some pooled claims depend on weighting (F7). GJR estimates depend on the fitting package when the likelihood is flat (F11). |
@@ -81,7 +81,7 @@ The scorecard, a per-market forest plot, the rolling advantage over time, a loss
 
 ## Independent cross-check
 
-The pipeline fits GJR-GARCH(1,1) with Student-t innovations in `rugarch` and scores VaR/ES with `R/shape.R`. [`scripts/crosscheck_arch.py`](scripts/crosscheck_arch.py) refits the same model with the Python `arch` package (9.0.0) and scores fixed-shape 99% VaR/ES and FZ0 with `scipy`, sharing no code with the pipeline. It uses five US stocks, with 1,000 training days before 2023 and the 2023 test year. [`scripts/crosscheck_pipeline.R`](scripts/crosscheck_pipeline.R) produces the pipeline side. Both need the local price panel from `scripts/fetch_prices.py`; the saved result is [`crosscheck/comparison.csv`](crosscheck/comparison.csv).
+The pipeline fits GJR-GARCH(1,1) with Student-t innovations in `rugarch` and scores VaR/ES with `R/shape.R`. [`scripts/crosscheck_arch.py`](scripts/crosscheck_arch.py) refits the same model with the Python `arch` package (9.0.0) and scores fixed-shape 99% VaR/ES and FZ0 with `scipy`, sharing no code with the pipeline. It uses five US stocks, with 1,000 training days before 2023 and the 2023 test year. [`scripts/crosscheck_pipeline.R`](scripts/crosscheck_pipeline.R) produces the pipeline side. Both need the local price panel from `scripts/fetch_prices.py`. The saved result is [`crosscheck/comparison.csv`](crosscheck/comparison.csv).
 
 | Stock | GJR β, rugarch / arch | Mean abs. σ difference | Fixed ν, rugarch / arch | 99% FZ0, pipeline / arch | Difference |
 |---|---:|---:|---:|---:|---:|
@@ -92,7 +92,7 @@ The pipeline fits GJR-GARCH(1,1) with Student-t innovations in `rugarch` and sco
 | PFE | 0.8391 / 0.8374 | 0.11% | 5.01 / 5.03 | 1.78764 / 1.78876 | +0.00113 |
 | Mean | | | | 1.54696 / 1.54938 | +0.00242 |
 
-Given the pipeline's own mean, volatility path and ν, the `scipy` scoring reproduces the pipeline's 99% FZ0 to within 1.4 × 10⁻¹⁴, so the VaR/ES and loss code agree. The GJR fits agree for AAPL, MSFT and PFE. For JPM and XOM they do not: β differs by 0.034 and 0.016, the test-year volatility paths differ by 3.1% and 1.7% on average (15.5% at most), and 99% FZ0 differs by +0.030 and −0.019. Neither package is stuck short of an optimum. Each rates its own estimates higher under its own likelihood (rugarch: JPM −1913.59 against −1914.29 at the `arch` estimates; `arch`: −1910.37 against −1910.91 at the `rugarch` estimates; XOM likewise). The packages compute the likelihood slightly differently, and on these two stocks it is flat enough in β for that to move the estimates. These per-stock differences are as large as the pooled GAS-minus-fixed contrasts. Both arms of every contrast share the same GJR fit, but this check does not test whether the contrasts would change under `arch` fits.
+Given the pipeline's own mean, volatility path and ν, the `scipy` scoring reproduces the pipeline's 99% FZ0 to within 1.4 × 10⁻¹⁴, so the VaR/ES and loss code agree. The GJR fits agree for AAPL, MSFT and PFE. For JPM and XOM they do not: β differs by 0.034 and 0.016, the test-year volatility paths differ by 3.1% and 1.7% on average (15.5% at most), and 99% FZ0 differs by +0.030 and −0.019. Neither package is stuck short of an optimum. Each rates its own estimates higher under its own likelihood (rugarch: JPM −1913.59 against −1914.29 at the `arch` estimates, and `arch`: −1910.37 against −1910.91 at the `rugarch` estimates, with XOM alike). The packages compute the likelihood slightly differently, and on these two stocks it is flat enough in β for that to move the estimates. These per-stock differences are as large as the pooled GAS-minus-fixed contrasts. Both arms of every contrast share the same GJR fit, but this check does not test whether the contrasts would change under `arch` fits.
 
 ## Where it breaks
 
@@ -106,7 +106,7 @@ In the known-truth simulation, with 50 assets, dynamic shape loses to fixed shap
 |---|---|
 | `paper/` | Working paper (`manuscript.md`, rendered `manuscript.pdf`), headline figure |
 | `expansion/` | Frozen expansion protocols, rolling-origin pipeline, joint model, cross-asset and international results, and regulatory-style backtests |
-| `R/`, `python/` | Core 10-stock study: volatility filters, ν models, scoring, EVT, EGARCH, portfolio; independent validation |
+| `R/`, `python/` | Core 10-stock study: volatility filters, ν models, scoring, EVT, EGARCH, portfolio, independent validation |
 | `transfer/` | Frozen 61-stock replay and monthly volatility attribution |
 | `tests/` | Numerical tests: derivatives, densities, VaR/ES quadrature, parameter recovery |
 | `docs/` | Model specifications, results tables, limitations, provenance, reproducibility |
@@ -139,7 +139,7 @@ Measured wall-clock times on a 24-thread Windows desktop with R 4.6.1 and Python
 | `coverage.R` | 3.7 s |
 | One GJR-GARCH-t fit, 1,000 days: `rugarch` solnp / `arch` | 0.30 s / 0.02 s |
 
-Prices come from Yahoo Finance and are **not redistributed**. `scripts/fetch_prices.py` rebuilds them, and full re-estimation is described in `docs/reproducibility.md`. Tools: R 4.6 (`rugarch`, `data.table`, `Rcpp`; `torch` for the LSTM) and Python 3.12.
+Prices come from Yahoo Finance and are **not redistributed**. `scripts/fetch_prices.py` rebuilds them, and full re-estimation is described in `docs/reproducibility.md`. Tools: R 4.6 (`rugarch`, `data.table`, `Rcpp`, plus `torch` for the LSTM) and Python 3.12.
 
 ## Validation findings
 
@@ -148,16 +148,16 @@ Scope and intended use: this is a research study comparing one-day equity VaR/ES
 | ID | Area | Finding | Severity | Status | Evidence |
 |---|---|---|---|---|---|
 | F1 | Data | Yahoo applies UK (pence) dividends at 1/100 of their size, so UK adjusted closes were effectively price-only and the intake flag excluded almost every UK stock. | High | Fixed: UK adjusted closes rebuilt and the market rerun before any UK score was inspected | [PROTOCOL-v5, deviation 1](expansion/PROTOCOL-v5.md) |
-| F2 | Data | Stale price histories (HUBB 1995–97, SW 2013–19) produced degenerate forecasts and absurd aggregates in the first US run. | High | Fixed: degenerate-forecast screen; unscreened values reported | [PROTOCOL, screen](expansion/PROTOCOL.md) · [unscreened results](expansion/long-v1/RESULTS-unscreened.md) |
-| F3 | Code | The mechanism simulation applied `shape()` twice, pushing GAS forecasts to ν ≈ 60. | High | Fixed: all replications rerun; the empirical pipelines were unaffected | [PROTOCOL-sim](expansion/PROTOCOL-sim.md) |
+| F2 | Data | Stale price histories (HUBB 1995–97, SW 2013–19) produced degenerate forecasts and absurd aggregates in the first US run. | High | Fixed: degenerate-forecast screen, unscreened values reported | [PROTOCOL, screen](expansion/PROTOCOL.md) · [unscreened results](expansion/long-v1/RESULTS-unscreened.md) |
+| F3 | Code | The mechanism simulation applied `shape()` twice, pushing GAS forecasts to ν ≈ 60. | High | Fixed: all replications rerun, and the empirical pipelines were unaffected | [PROTOCOL-sim](expansion/PROTOCOL-sim.md) |
 | F4 | Release | Per-date EWMA volatility forecasts with a fixed decay give back each absolute daily return, which would redistribute vendor data. | Medium | Fixed: EWMA forecasts excluded from the release archive | [reproducibility](docs/reproducibility.md) |
-| F5 | Design | An EVT model (M6, fixed threshold) already existed when the EVT benchmark was planned. | Low | Fixed: protocol amended before scoring; M6 included in the comparison | [PROTOCOL-evt, amendment 1](expansion/PROTOCOL-evt.md) |
+| F5 | Design | An EVT model (M6, fixed threshold) already existed when the EVT benchmark was planned. | Low | Fixed: protocol amended before scoring, M6 included in the comparison | [PROTOCOL-evt, amendment 1](expansion/PROTOCOL-evt.md) |
 | F6 | Data timing | The intraday time of the option snapshots is undocumented, so a quote dated t could contain overnight news. | Medium | Mitigated: lagging IV one more day keeps 92% of the gain | [PROTOCOL-ivrv](expansion/PROTOCOL-ivrv.md) · [lag-2 check](expansion/ivrv/posthoc-lag2/RESULTS-ivrv.md) |
-| F7 | Inference | Some pooled claims (tuned fixed beating ML fixed; tuned dynamic against tuned fixed on 17 panels) change sign or lose significance when markets are weighted equally. | Medium | Mitigated: weighting stated with every pooled claim | [inference sweep](expansion/v8/inference-17/) |
-| F8 | Calibration | Every model over-breaches at 99% in the pooled equity panels (about 1.1–1.3% against 1%). | Medium | Open, accepted: relative comparisons only; not a model-adequacy claim | [EVT results](expansion/evt/RESULTS-evt.md) · [backtests](expansion/v6/RESULTS-v6.md) |
-| F9 | Sample | Universes are current index constituents from Yahoo Finance, so survivorship bias applies; point-in-time membership is unavailable. | Medium | Open, accepted | [limitations](docs/limitations.md) |
-| F10 | Inference | Many results are retrospective, with several looks at the same years. | Medium | Mitigated: protocols frozen before scoring; retrospective runs labelled; confirmatory tests only on unseen dates or markets | [protocols](expansion/) |
-| F11 | Estimation | Refitting GJR-GARCH-t with Python `arch` matches `rugarch` on three of five test stocks. On JPM and XOM the estimates differ (β by 0.034 and 0.016), because the two packages compute the likelihood differently and the likelihood is flat in β. | Low | Open, accepted: scoring code verified to 1e-14; contrasts not re-run under `arch` | [cross-check](#independent-cross-check) |
+| F7 | Inference | Some pooled claims (tuned fixed beating ML fixed, and tuned dynamic against tuned fixed on 17 panels) change sign or lose significance when markets are weighted equally. | Medium | Mitigated: weighting stated with every pooled claim | [inference sweep](expansion/v8/inference-17/) |
+| F8 | Calibration | Every model over-breaches at 99% in the pooled equity panels (about 1.1–1.3% against 1%). | Medium | Open, accepted: relative comparisons only, not a model-adequacy claim | [EVT results](expansion/evt/RESULTS-evt.md) · [backtests](expansion/v6/RESULTS-v6.md) |
+| F9 | Sample | Universes are current index constituents from Yahoo Finance, so survivorship bias applies. Point-in-time membership is unavailable. | Medium | Open, accepted | [limitations](docs/limitations.md) |
+| F10 | Inference | Many results are retrospective, with several looks at the same years. | Medium | Mitigated: protocols frozen before scoring, retrospective runs labelled, and confirmatory tests only on unseen dates or markets | [protocols](expansion/) |
+| F11 | Estimation | Refitting GJR-GARCH-t with Python `arch` matches `rugarch` on three of five test stocks. On JPM and XOM the estimates differ (β by 0.034 and 0.016), because the two packages compute the likelihood differently and the likelihood is flat in β. | Low | Open, accepted: scoring code verified to 1e-14, contrasts not re-run under `arch` | [cross-check](#independent-cross-check) |
 
 ## Limitations
 

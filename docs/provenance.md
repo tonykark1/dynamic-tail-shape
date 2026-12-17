@@ -14,10 +14,10 @@ recorded in `results/*/manifest.json` refers to them.
 | `paper/` | `dynamic-nu-research/manuscript.md`, `LITERATURE_REVIEW.md` | Working-paper draft. |
 | `results/core/`, `results/portfolio/` | `dynamic-nu-research/results` | CSV, PNG, TXT, JSON and logs only. See "Not copied". |
 | `results/compute/` | `outputs/dynamic-t-performance-v1` | Runtime and parallel-scaling benchmarks. |
-| `data/prices-decade-panel.csv` (not in git) | `outputs/tailrisk-decade-v1/candidate-adjusted-prices.csv` | 47-column adjusted-price panel; the study uses 10 of the columns. Yahoo-derived data are not redistributed. `scripts/fetch_prices.py` rebuilds the panel, and `data/SHA256SUMS` records the frozen vintage. The price files were also removed from this repository's git history before publication. |
+| `data/prices-decade-panel.csv` (not in git) | `outputs/tailrisk-decade-v1/candidate-adjusted-prices.csv` | 47-column adjusted-price panel. The study uses 10 of the columns. Yahoo-derived data are not redistributed. `scripts/fetch_prices.py` rebuilds the panel, and `data/SHA256SUMS` records the frozen vintage. The price files were also removed from this repository's git history before publication. |
 | `transfer/` | `outputs/dynamic-t-empirical-v1`, `outputs/dynamic-t-expansion-v1/expansion-protocol.md`, `outputs/equity100-pilot`, `work/*.R/py` | Retrospective 61-stock transfer replay and the monthly volatility attribution. Frozen on 2026-11-29. |
 
-## Not copied (large artifacts; to be published as a checksummed release asset)
+## Not copied (large artifacts, to be published as a checksummed release asset)
 
 - `dynamic-nu-research/results/forecasts.csv.gz` (185 MB: forecast-level rows for the core study)
 - `egarch-forecasts.csv.gz`, `factorial-forecasts.csv.gz`, all `*.rds` checkpoints, `results/neural/`
