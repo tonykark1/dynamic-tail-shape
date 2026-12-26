@@ -6,7 +6,7 @@ These are the citations the external review proposed for positioning. I checked 
 |---|---|---|
 | Patton, Ziegel & Chen (2019), *Dynamic semiparametric models for expected shortfall (and value-at-risk)*, J. Econometrics | Already in the bibliography, checked against its DOI on 2026-12-01 | Checked |
 | *Anticipating extreme losses using score-driven shape filters* (2022) | Ayala, Blazsek & Escribano, *Studies in Nonlinear Dynamics & Econometrics* **27(4), 449–484 (2023)**, published online 10 Oct 2022, open access, DOI 10.1515/snde-2021-0102 | Checked against the publisher page (2026-12-11). **Cite as 2023, 27(4)** |
-| *Modeling extreme events: time-varying extreme tail shape* (2023) | Schwaab, Zhang & Lucas, *Journal of Business & Economic Statistics* **42(3), 903–917, 2024**. Earlier versions: ECB WP 2524 (2021), Riksbank WP 399 (updated June 2023) | Checked. **Cite the 2024 JBES version, not "2023".** |
+| *Modeling extreme events: time-varying extreme tail shape* (2023) | D'Innocenzo, Lucas, Schwaab & Zhang, *Journal of Business & Economic Statistics* **42(3), 903–917, 2024**. Earlier versions: ECB WP 2524 (2021), Riksbank WP 399 (updated June 2023) | Checked. **Cite the 2024 JBES version, not "2023".** |
 | *Testing and modelling time-varying (a)symmetric tails* (2026) | Palumbo, *Quantitative Finance* (2026; proof id RQUF A 2667881). The Cambridge working paper version (CWPE 2111) is titled *Testing and Modelling Time Series with Time Varying Tails* | Checked. **The title wording differs from the review's**, and the DOI is not yet confirmed |
 | Gneiting & Ranjan (2011) | *Comparing density forecasts using threshold- and quantile-weighted scoring rules*, JBES 29(3), 411–422, DOI 10.1198/jbes.2010.08110 | Checked |
 
@@ -20,7 +20,7 @@ Also found:
 - Score-driven dynamic Student-t or other shape filters (Ayala et al.; Palumbo).
 - Separate dynamics for the upper and lower tails (Palumbo).
 - An LM test for tail-index dynamics (Palumbo).
-- Dynamic GPD tail shape with recovery under misspecification (Schwaab et al.).
+- Dynamic GPD tail shape with recovery under misspecification (D'Innocenzo et al.).
 - Tail-weighted proper scoring (Gneiting & Ranjan).
 - The FZ0 joint VaR/ES loss and semiparametric dynamic VaR/ES (Patton et al.).
 

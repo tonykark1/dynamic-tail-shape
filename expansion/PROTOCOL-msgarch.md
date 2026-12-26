@@ -43,3 +43,19 @@ As in PROTOCOL-range.md: circular block bootstrap, 20 sessions, 2,000 replicatio
 Maximum likelihood only. Ardia et al. also use Bayesian estimation, which integrates over parameter uncertainty. Our window has 1,000 observations. Survivorship applies as elsewhere.
 
 ## Deviations and outcome
+
+**Deviations.**
+
+1. After the freeze the report script was tried on 34 smoke stock-years (us 2009, uk 2005, gr 2012) and a few score levels were printed. No setting was changed afterwards.
+2. The starts do not fully enforce the nesting. MS ends more than 0.01 below SR in 226 of 29,744 fits, and MSN below MS in 1,009. The union, including MSN below SR, is 1,223. `report_ms_nested.R`, written after the results were known, uses the nested model's forecasts in those cases or leaves them out (`msgarch/nested-check.csv`). No fit was rerun.
+3. 38 stock-years failed and are left out of every model (`msgarch/dropped.csv`).
+
+**Outcome (420 panel-years, 7,403,817 stock-days).**
+
+- **S1 supported and robust.** Log score +0.00189 [+0.00099, +0.00286], Bonferroni [+0.00071, +0.00303].
+- **S2 not supported, the sign is reversed.** 99% FZ0 +0.00658 [+0.00109, +0.01279], worse than fixed shape. Not robust: +0.00115 [-0.00226, +0.00438] without crises, and the interval includes zero with market weights.
+- **S3 not supported after Bonferroni.** +0.00022 [+0.00001, +0.00043], Bonferroni [-0.00006, +0.00049]. In the post hoc nested version it is +0.00044 [+0.00024, +0.00064].
+- **S4 supported, not robust.** +0.00306 [+0.00050, +0.00670], Bonferroni [+0.00010, +0.00789]. The interval includes zero with market weights and without crises.
+- Against GAS (M3), MS has a lower log score (-0.00191*) and no distinguishable difference at 99% (+0.00321, includes zero). Against RX it is worse on every measure.
+
+**Checks.** A separate base R aggregation reproduces the point estimates. M3 - M1 equals the published +0.00381 and +0.00337.

@@ -161,7 +161,7 @@ The sign pattern of a better density and worse 99% tail loss holds under all fou
 
 ### B.4 Why the objectives disagree
 
-The log score evaluates the whole distribution, and the 99% FZ0 loss evaluates the VaR/ES pair. An update that thins the tails in calm periods can improve density forecasts for common outcomes but lose on the rare breaches that enter FZ0. The simulation in Appendix E illustrates how a misspecified scale forecast can lead a dynamic shape rule to respond to scale errors. A rolling shape estimate achieves a similar discovery log score.
+The log score evaluates the whole distribution, and the 99% FZ0 loss evaluates the VaR/ES pair. An update that thins the tails can improve density forecasts for common outcomes but lose on the rare breaches that enter FZ0. The simulation in Appendix E illustrates how a misspecified scale forecast can lead a dynamic shape rule to respond to scale errors. A rolling shape estimate achieves a similar discovery log score.
 
 ### B.5 Replay on 61 additional equities
 
