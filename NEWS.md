@@ -9,6 +9,8 @@
 - **Retrained LSTM shape benchmark** (v9, exploratory in part). Retraining narrows the density gap to GAS without closing it. An LSTM on a GAS base trained on FZ0 beats GAS at 99% in US data, but the 16-market follow-up does not confirm that. [Results](expansion/v9-lstm/RESULTS.md) · [Markets](expansion/v9-lstm/markets-v9-6/RESULTS.md)
 - **Horizons of 5, 10 and 22 days** (retrospective), with a post hoc regulatory add-on. [Results](expansion/horizons/RESULTS-horizons.md)
 - **Hedged weekly straddles** (exploratory). Neither strategy is profitable after quoted spreads. [Results](expansion/straddle/RESULTS-straddle.md)
+- **Shape filter checked against the CRAN `GAS` package.** The two agree to rounding error on 51 market-years. The same check found 13 of 420 yearly fits at a local optimum and nine vendor price errors on scored days. Neither changes a conclusion. [Results](docs/crosscheck-gas.md)
+- **Forward test addenda, before any 2027 data exist.** Addendum 1 records the software versions. Addendum 2 fixes a price-error rule for test days. [Protocol](expansion/PROTOCOL-forward-2027.md)
 - The paper build now waits for a fresh PDF and stops if none is produced.
 
 ## 0.1.0 (2026-12-15)
