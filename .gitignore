@@ -122,3 +122,4 @@ expansion/forward/logs/
 expansion/forward/fit-*/
 expansion/forward/q*-*/
 expansion/forward/end-*/
+expansion/forward/*/screened/voided-*.csv

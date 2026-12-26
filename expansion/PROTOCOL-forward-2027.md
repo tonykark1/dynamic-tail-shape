@@ -52,4 +52,15 @@ The names are current constituents at the freeze, so the test describes firms th
 
 **Addendum 1 (2026-12-26, before any 2027 return exists): software record.** The protocol did not name package versions. `expansion/forward/environment.txt`, written by `expansion/forward_env.R`, lists them with hashes of the source files: R 4.6.1, `rugarch` 1.5.6, `Rsolnp` 2.0.1, `data.table` 1.18.6.1, `Rcpp` 1.1.2. The author of `rugarch` has announced that its maintenance ends around 2027, so all five yearly fits use version 1.5.6, installed from the CRAN archive if needed. `run_forward.py` takes the library location from the environment variable `R_LIBS`, which must point to these versions. Before each fit and each score the record is written again and compared, and any difference is reported here before results are read. Models, code, hypotheses and tests are unchanged.
 
+**Addendum 2 (2026-12-26, before any 2027 return exists): price errors on test days.** `docs/crosscheck-gas.md` found vendor price errors on scored days of the retrospective data. The frozen protocol had no rule for them. The rule below uses prices only, never a forecast or a score, and leaves no room for judgement:
+
+1. *Spike.* A move of more than 50 log points is undone within 5 sessions by one opposite move, to within 10% of its size, and the high-low range of both sessions is below 10% or unusable. All sessions from the first to the second are void.
+2. *Step.* A move of more than 100 log points on a session whose high-low range is below 5% or unusable. That session is void.
+
+A void session is treated as a missing one: it is not scored, and the model state is carried over it. The rule is applied to test years only, so eligibility and fitting are unchanged. Every void session is published with its market, date, symbol and reason. Code: `expansion/price_screen.R` and `expansion/forward_screen.R`, tested in `tests/test_price_screen.R`. The files frozen on 2026-12-24 are not edited.
+
+The screened scores decide all hypotheses, F1 to F3 and T1 to T4. The unscreened scores, which were the original plan, are evaluated in the same way and published beside them. If the two disagree on a hypothesis, that is stated with the result.
+
+The rule was designed on the retrospective data, after seeing its largest moves. It voids all nine errors listed in `docs/crosscheck-gas.md`. It keeps the moves that look like real collapses, which trade through a wide range, such as AMER3.SA in January 2023, CTD.AX in September 2026 and PARA in November 2026. In those data it voids nothing after 2015, so it is a safeguard and is expected to act rarely. It does not catch errors of less than 100 log points that are not undone, such as an unadjusted two-for-one split or a spin-off like HOLN.SW in 2025. It could void a real move of more than 100 log points on a day with almost no trading range.
+
 No outcome yet.

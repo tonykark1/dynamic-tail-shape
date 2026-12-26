@@ -37,4 +37,4 @@ The intake screen looks for adjustment problems in the training window, not for 
 | Seven European | GAS minus fixed | +0.00353 [+0.00191, +0.00559] | +0.00296 [+0.00195, +0.00414] |
 | Canada, India, Korea, Brazil | GAS minus fixed | -0.00110 [-0.00333, +0.00079] | -0.00025 [-0.00132, +0.00079] |
 
-The effect on the pooled log score is about 1e-6. This removes only the scored days. The errors also enter later volatility states and training windows, and smaller errors remain, so it is a sensitivity check and not a repair of the data.
+The effect on the pooled log score is about 1e-6. This removes only the scored days. The errors also enter later volatility states and training windows, and smaller errors remain, so it is a sensitivity check and not a repair of the data. The 2027 forward test has a fixed rule for such days (Addendum 2 of `expansion/PROTOCOL-forward-2027.md`).
