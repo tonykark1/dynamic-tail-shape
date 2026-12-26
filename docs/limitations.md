@@ -7,3 +7,4 @@
 - The neural experiment is one small architecture and training seed. A validation optimum at the epoch cap leaves optimization unsettled. There is no general comparison of neural architecture families.
 - Student-t shape can approach its numerical bounds and responds to omitted asymmetry and scale. Longer histories and a better density fit alone cannot identify the mechanism.
 - The portfolio grid is a numerical and economic diagnostic with 20 market dates. Continuous verification at 97.5% or 99%, prospective validation, joint scale/shape estimation and EGARCH robustness remain separate work.
+- Vendor price errors remain on some test days, and 13 of 420 yearly pooled fits stopped at a local optimum. Neither changes a conclusion in the sensitivity checks of `docs/crosscheck-gas.md`.

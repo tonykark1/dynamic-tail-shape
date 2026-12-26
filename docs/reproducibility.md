@@ -71,3 +71,7 @@ Measured runtimes (Ryzen 9 9900X): about 30 s per real-data worker, 8–13 s per
 ## Transfer replay (`transfer/`)
 
 The 61-stock scripts in `transfer/code/` are frozen copies and still use workspace paths. They are included for transparency, not as a one-command rerun. Their summary outputs are in `transfer/results/`.
+
+## External check of the shape filter
+
+`Rscript --vanilla scripts/crosscheck_gas.R sim` compares the filter with the CRAN package `GAS` on simulated data and needs no price data. Results on the market data are in `docs/crosscheck-gas.md`.

@@ -50,4 +50,6 @@ The names are current constituents at the freeze, so the test describes firms th
 
 ## Deviations and outcome
 
-(none yet)
+**Addendum 1 (2026-12-26, before any 2027 return exists): software record.** The protocol did not name package versions. `expansion/forward/environment.txt`, written by `expansion/forward_env.R`, lists them with hashes of the source files: R 4.6.1, `rugarch` 1.5.6, `Rsolnp` 2.0.1, `data.table` 1.18.6.1, `Rcpp` 1.1.2. The author of `rugarch` has announced that its maintenance ends around 2027, so all five yearly fits use version 1.5.6, installed from the CRAN archive if needed. `run_forward.py` takes the library location from the environment variable `R_LIBS`, which must point to these versions. Before each fit and each score the record is written again and compared, and any difference is reported here before results are read. Models, code, hypotheses and tests are unchanged.
+
+No outcome yet.

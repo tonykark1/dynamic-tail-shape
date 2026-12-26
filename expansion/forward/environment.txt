@@ -1,0 +1,51 @@
+R version 4.6.1 (2026-06-24 ucrt) | x86_64-w64-mingw32 | Windows 11 x64 (build 26300) 
+BLAS:  | LAPACK 3.12.1 
+compiler: G__~1.EXE (GCC) 14.3.0 
+
+codetools        0.2.20
+data.table       1.18.6.1
+digest           0.6.39
+DistributionUtils 0.6.2
+fracdiff         1.5.4
+future           1.76.0
+future.apply     1.20.2
+GeneralizedHyperbolic 0.8.7
+globals          0.19.1
+KernSmooth       2.23.26
+ks               1.15.3
+lattice          0.22.9
+listenv          1.0.0
+MASS             7.3.65
+Matrix           1.7.5
+mclust           6.1.3
+mvtnorm          1.4.2
+nloptr           2.2.1
+numDeriv         2016.8.1.1
+parallelly       1.48.0
+pracma           2.4.6
+Rcpp             1.1.2
+Rsolnp           2.0.1
+rugarch          1.5.6
+SkewHyperbolic   0.4.2
+spd              2.0.1
+truncnorm        1.0.9
+xts              0.14.3
+zoo              1.9.1
+
+source files (SHA-256, line endings normalised to LF)
+502b68d65eda7aa328f24627cb53ea677b103020fc243d43ee7b0656a4e030ed  R/shape.R
+0f27d044491c4f204d4caf2b7c2e6b1e5a5bb8179110f6d9b926ae7c76834e06  expansion/calib.R
+41880776a380bcfe8e927c35e8deb59b9dc07b298b38ccd92af3467f2c5e46f2  expansion/tailfix.R
+10a886a9222e8daffc67c269d8c677337a0691b50540ba245e50cae8f7613e03  expansion/ivrv.R
+3226cc8dac072b5098c1101af9d0e0f549a3ad4ab29443244b3e13e16a8848b8  expansion/impdens.R
+aac44d38382d73cda81068519af6e27a762e7acbb533b1a102f9081b49d1c36d  expansion/garchx.R
+8a4983bd52a0519928a659aad795a336d6add8cd341139ba1082eb1b0f568d21  expansion/range.R
+61cf18e23255d997e2f54bcc902cc847f43e5945a9be7addbcee31e792b79436  expansion/forward.R
+cc616cb1ad0735091b447a8b67fbbb9fdbc358540c290019e9c125d88f526ee4  expansion/report_forward.R
+1894034da66804fe626c2d48c87ea7e6eec588afc1d1c579cb9f7f993fbe842b  expansion/run_forward.py
+bc2168a854e97e17489d6d296f96b78f727f227a3f7a3446dc0e8acc9ead0d1d  expansion/fetch_long.py
+b731c5c54a8a5295994fa85cd29cbee005433b1c244a488c23ca9b659de72a38  expansion/range_export.py
+
+Python 3.12.10
+pandas           3.0.6
+numpy            2.5.3
