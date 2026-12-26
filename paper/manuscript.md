@@ -5,7 +5,7 @@ date: "Working paper draft, December 2026"
 
 ## Abstract
 
-Updating Student-t tail thickness can improve a one-day density forecast while worsening the forecasts used to measure downside risk. We quantify that trade-off on matched stock-days and measure how it changes when the volatility filter also responds to the likelihood score. With a common GJR-GARCH volatility path, score-driven shape increases the log score by +0.00389 and raises the 99% joint VaR/ES loss (FZ0) by +0.00438 in the predeclared US test. A predeclared replication across 278 stocks in seven European markets gives +0.00420 and +0.00353, respectively, and a further predeclared test on 453 stocks in Japan, Australia and Hong Kong gives +0.00337 and +0.00260. Holding pooling fixed across the model comparisons, joint scale–shape filtering reduces the estimated log-score gain from dynamic shape by about 94% in a retrospective US follow-up, 86% in Europe and 93% in Asia-Pacific. The retrospective US backtest shows a change of about −0.1% in the illustrative capital proxy relative to fixed shape. These results identify where dynamic shape helps in the tested models and show why a density improvement is an unreliable guide to extreme-tail performance.
+Updating Student-t tail thickness can improve a one-day density forecast while worsening the forecasts used to measure downside risk. We quantify that trade-off on matched stock-days and measure how it changes when the volatility filter also responds to the likelihood score. With a common GJR-GARCH volatility path, score-driven shape increases the log score by +0.00389 and raises the 99% joint VaR/ES loss (FZ0) by +0.00438 in the predeclared US test. A predeclared replication across 278 stocks in seven European markets gives +0.00420 and +0.00353, respectively, and a further predeclared test on 453 stocks in Japan, Australia and Hong Kong gives +0.00337 and +0.00260. Holding pooling fixed across the model comparisons, joint scale–shape filtering reduces the estimated log-score gain from dynamic shape by about 94% in a retrospective US follow-up, 86% in Europe and 93% in Asia-Pacific. In a retrospective comparison over 17 markets, adding the daily high–low range to the volatility equation lowers 99% FZ0 by 0.02948 and reduces the tail cost of dynamic shape by about two thirds. The retrospective US backtest shows a change of about −0.1% in the illustrative capital proxy relative to fixed shape. These results identify where dynamic shape helps in the tested models and show why a density improvement is an unreliable guide to extreme-tail performance.
 
 ## 1. Introduction
 
@@ -13,7 +13,7 @@ A risk manager can improve a model's predictive density and still make its one-d
 
 Student-t GARCH has a long history (Bollerslev, 1987), and score-driven models provide a way to update conditional distribution parameters (Creal, Koopman & Lucas, 2013). Blazsek & Monteros (2017) already compare fixed and score-driven shape for equities. Our contribution is to measure the density and extreme-tail effects on identical volatility paths, replicate that comparison in a separately specified European sample, and measure how much of the density gain survives when scale and shape are filtered jointly and the shape recursion is pooled in both designs. The comparison separates the change in filter from changing how the shape coefficients are fitted.
 
-The paper asks three questions. Does daily shape updating improve density and 99% VaR/ES forecasts together? How much does joint filtering reduce any density gain? How much does updating shape change breaches and an illustrative capital proxy? The first two questions have paired score comparisons. The third uses retrospective backtests and a surcharge that depends on realized breaches.
+The paper asks four questions. Does daily shape updating improve density and 99% VaR/ES forecasts together? How much does joint filtering reduce any density gain? Does the tail cost persist when the volatility forecast uses better information? How much does updating shape change breaches and an illustrative capital proxy? The first three questions have paired score comparisons. The fourth uses retrospective backtests and a surcharge that depends on realized breaches.
 
 ## 2. Forecasts and evaluation
 
@@ -52,7 +52,22 @@ The attenuation accounts for most of the two-stage gain, with a small positive r
 
 **Known-truth check.** In the simulation with constant true shape and a misspecified first-stage volatility filter, two-stage GAS improves the log score by +0.00095 and raises 99% FZ0 by +0.00208. The joint pooled log-score interval spans zero (−0.00002 [−0.00007, +0.00004]). With true shape dynamics in the simulated process, the joint pooled log-score gain is +0.00028 [+0.00016, +0.00039]. This demonstrates that omitted scale dynamics can produce the empirical pattern under the simulated mechanism. Appendix E describes both simulation designs. [Simulation estimates](../expansion/sim-mechanism-v1/contrasts-sim.csv)
 
-## 5. Calibration and economic magnitude
+## 5. Does a better volatility forecast remove the tail cost?
+
+If the tail cost comes from residuals that carry volatility error into the shape recursion, it should shrink when the volatility forecast improves. We test this with the daily high and low. The Parkinson (1980) range variance of the previous day enters the GJR equation as an additional regressor, all coefficients are refitted for each stock and training window, and fixed and score-driven shape are then compared on the new scale. The exercise covers the 17 equity panels used in this paper and its appendices, with 420 market-years and 7,413,289 stock-days. The models and hypotheses were fixed before scoring, but the years and markets had been examined before, so the evidence is retrospective. [Protocol and outcome](../expansion/PROTOCOL-range.md)
+
+| 17 markets, stock-weighted | Log score [95% interval] | 99% FZ0 [95% interval] |
+|---|---:|---:|
+| Range-based scale minus GJR scale, fixed shape | +0.00930 [+0.00836, +0.01038] | −0.02948 [−0.03740, −0.02320] |
+| GAS minus fixed shape on the GJR scale | +0.00381 [+0.00354, +0.00410] | +0.00337 [+0.00248, +0.00436] |
+| GAS minus fixed shape on the range-based scale | +0.00169 [+0.00155, +0.00184] | +0.00108 [+0.00057, +0.00161] |
+| Change in the effect of GAS | −0.00211 [−0.00229, −0.00195] | −0.00229 [−0.00286, −0.00179] |
+
+The range improves the 99% forecast by roughly nine times the size of the shape effect, in every test year and in 16 of the 17 markets. On the better scale the density gain from dynamic shape falls by more than half and its tail cost by about two thirds. Both changes keep their sign and exclude zero after a Bonferroni adjustment, with equal weight on each market and without the 2008–2009 and 2020 crisis dates. The reduction in the tail cost also holds up to 2010, from 2011, and without the US. The remaining tail cost is small but still distinguishable from zero in the stock-weighted average. With equal market weights it is +0.00031 [−0.00109, +0.00130]. A pooled blend of the frozen GJR forecast and a five-day range average gives nearly the same estimates, so the result does not depend on refitting the GJR coefficients. [Estimates](../expansion/range/contrasts.csv)
+
+Option-implied volatility gives a sharper version of the same comparison on a shorter sample. For US stocks in 2021–2026, a GARCH equation with implied variance raises the log score by +0.01428 [+0.01204, +0.01671] over GJR. On that scale the density gain from GAS falls from +0.00455 to +0.00148, and its 99% FZ0 difference moves from +0.00391 to −0.00081 [−0.00200, +0.00040]. The two exercises use different information and different samples and point in the same direction. In these data, a large part of what the shape recursion responds to is volatility that the GJR filter has missed. Appendix I gives the results by market and the supporting checks. [Implied-volatility estimates](../expansion/garchx/RESULTS-garchx.md)
+
+## 6. Calibration and economic magnitude
 
 The retrospective backtests describe previously scored forecasts. All four models exceed the 1% VaR breach target in the US, pooled European, and pooled ETF/crypto panels. In the US, moving from fixed shape to GAS with GJR scale raises the breach rate from 1.22% to 1.24%. The Greek GJR models and the joint models in the crypto-only subset breach less often than the target. Appendix G reports the comparisons and their exceptions.
 
@@ -60,13 +75,13 @@ The capital proxy multiplies mean absolute 99% VaR by a base multiplier plus a s
 
 In a separate US replay, updating only the volatility forecast monthly changed 99% FZ0 by −0.11002 [−0.14548, −0.07916]. This larger change occurred on the replay sample, where scale and shape updates were compared separately. Appendix B reports the design and calibration. [Replay estimates](../transfer/results/monthly-refit/location-scale-factorial/paired-calendar-intervals.csv)
 
-## 6. Scope and conclusion
+## 7. Scope and conclusion
 
-The predeclared cross-asset test leaves the pooled 99% FZ0 effect uncertain (−0.00073 [−0.00455, +0.00171]). The separate Greek panel also leaves the tail effect unresolved (−0.00139 [−0.00642, +0.00299]), with 19 stocks and 264 stock-years. These results limit the scope of the main equity finding. Appendices F and G report the supporting contrasts.
+The predeclared cross-asset test leaves the pooled 99% FZ0 effect uncertain (−0.00073 [−0.00455, +0.00171]). The separate Greek panel also leaves the tail effect unresolved (−0.00139 [−0.00642, +0.00299]), with 19 stocks and 264 stock-years. A later predeclared test in Canada, India, South Korea and Brazil finds the density gain again (+0.00428 [+0.00371, +0.00492]) but no pooled tail cost (−0.00110 [−0.00333, +0.00079]). Only Canada shows the cost seen in the US and Europe. That test was designed to confirm that fitting the shape parameter directly to the 99% loss improves tail forecasts, as it had in US development data, and it did not (+0.00259 [−0.00718, +0.01406]). These results limit the scope of the main equity finding. Appendices F, G and I report the supporting contrasts.
 
-The stock universes use surviving constituents, with automated intake and revised historical prices. The later tests used newly scored years or instruments, subject to the logged deviations. A prospective test and a delisting-complete universe remain open. The simulation establishes a possible mechanism within its specified process, while the paired empirical comparisons establish how large the attenuation is under the tested filters.
+The stock universes use surviving constituents, with automated intake and revised historical prices. The later tests used newly scored years or instruments, subject to the logged deviations. A delisting-complete universe remains open. A forward test on 1,720 stocks was frozen in December 2026, with density hypotheses to be decided on 2027 data and tail hypotheses on 2027–2031 data, because one year has little power for differences in 99% loss. [Forward protocol](../expansion/PROTOCOL-forward-2027.md) The simulation establishes a possible mechanism within its specified process, while the paired empirical comparisons establish how large the attenuation is under the tested filters.
 
-In the main US and European tests, an improvement in the log score did not carry over to 99% VaR/ES loss. Joint filtering with pooled shape coefficients left a much smaller log-score gain. For one-day risk forecasts, the results favor evaluating any shape update directly on the target tail loss and checking calibration alongside it.
+In the main US and European tests, an improvement in the log score did not carry over to 99% VaR/ES loss. Joint filtering with pooled shape coefficients left a much smaller log-score gain, and a volatility forecast that uses the daily range improved the 99% forecast far more than any change to the shape rule. For one-day risk forecasts, the results favor improving the volatility forecast first, then evaluating any shape update directly on the target tail loss and checking calibration alongside it.
 
 ## Reproducibility
 
@@ -415,6 +430,40 @@ To check whether stock-level differences survive aggregation, we simulated an eq
 
 All 480 individual VaR/ES precision records passed their gates. GAS minus fixed portfolio FZ0 was −0.0054 (Monte Carlo SE 0.0039) and −0.0004 (0.0063) at 99% in the two banks. At 97.5% it was −0.0004 (0.0015) and −0.0009 (0.0017). Both are within simulation error of zero, and the 99% bank-2 comparison missed its predeclared 0.005 precision gate. One date, November 26, 2021, was a 99% VaR breach with a −2.49% portfolio return. It accounts for almost all of the 99% simulation error and the difference between banks. Gaussian (+0.39) and rolling-t (+0.15 to +0.17) were clearly worse than fixed t at 99%. Twenty dates cannot rank portfolio models. The portfolio comparison is inconclusive under this frozen dependence model.
 
+## Appendix I. Volatility information and tail training
+
+### I.1 Range-based volatility
+
+The range regressor is $\mathrm{PK}_{t}=100^2\,\ln(H_t/L_t)^2/(4\ln 2)$, rescaled to the return variance of each stock on training days because it omits the overnight move. The conditional variance is $\sigma_t^2=\omega+(\alpha+\gamma\,\mathbf 1\{\varepsilon_{t-1}<0\})\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2+\delta\,\mathrm{PK}_{t-1}$. Days with a missing or inconsistent quote, or with equal high and low, use separate coefficients. The share of usable days is 91% in Brazil, 83% in the United Kingdom, 82% in Australia and above 95% elsewhere. The log range is limited to between 0.1 and 10 times its trailing 250-session median, which affects at most 0.24% of stock-days in any panel. Adjusted-close returns rebuilt from the same files match the returns used elsewhere in the paper.
+
+| 99% FZ0 difference | Range-based minus GJR scale | GAS minus fixed, GJR scale | GAS minus fixed, range-based scale |
+|---|---:|---:|---:|
+| United States | −0.03839 [−0.05030, −0.02902] | +0.00515 [+0.00375, +0.00675] | +0.00154 [+0.00085, +0.00233] |
+| United Kingdom | −0.01745 [−0.03084, −0.00630] | +0.00218 [+0.00009, +0.00392] | +0.00222 [+0.00068, +0.00362] |
+| Germany | −0.02750 [−0.04224, −0.01506] | +0.00343 [+0.00162, +0.00531] | +0.00118 [+0.00002, +0.00246] |
+| France | −0.02369 [−0.03999, −0.01063] | +0.00280 [+0.00159, +0.00409] | +0.00117 [+0.00036, +0.00201] |
+| Switzerland | −0.03061 [−0.04794, −0.01396] | +0.00505 [+0.00174, +0.00885] | +0.00164 [−0.00052, +0.00405] |
+| Netherlands | −0.03438 [−0.04932, −0.01992] | +0.00505 [+0.00283, +0.00733] | +0.00157 [+0.00044, +0.00276] |
+| Spain | +0.00291 [−0.03343, +0.04982] | +0.01720 [−0.00005, +0.04858] | +0.00246 [−0.00140, +0.00899] |
+| Italy | −0.04104 [−0.05781, −0.02583] | +0.00339 [+0.00144, +0.00582] | +0.00032 [−0.00033, +0.00107] |
+| Sweden | −0.03030 [−0.04838, −0.01360] | +0.00561 [+0.00262, +0.00892] | +0.00180 [+0.00020, +0.00385] |
+| Japan | −0.01418 [−0.02729, −0.00078] | +0.00355 [+0.00160, +0.00514] | +0.00212 [+0.00039, +0.00357] |
+| Australia | −0.03310 [−0.05467, −0.01824] | +0.00241 [+0.00080, +0.00412] | +0.00046 [−0.00046, +0.00127] |
+| Hong Kong | −0.02029 [−0.03085, −0.01043] | +0.00202 [+0.00089, +0.00332] | +0.00093 [+0.00023, +0.00173] |
+| Greece | −0.02039 [−0.04019, +0.00206] | −0.00139 [−0.00642, +0.00299] | −0.00011 [−0.00334, +0.00287] |
+| Canada | −0.03874 [−0.05459, −0.02539] | +0.00296 [+0.00160, +0.00462] | +0.00169 [+0.00085, +0.00263] |
+| India | −0.01934 [−0.03723, +0.00414] | −0.00145 [−0.00558, +0.00158] | −0.00180 [−0.00529, +0.00088] |
+| South Korea | −0.03218 [−0.04320, −0.02321] | −0.00035 [−0.00132, +0.00056] | +0.00019 [−0.00026, +0.00062] |
+| Brazil | −0.03171 [−0.04653, −0.02005] | −0.00442 [−0.01361, +0.00169] | −0.00634 [−0.01679, +0.00030] |
+
+The intervals by market are descriptive. At 97.5% the range improves FZ0 by a similar amount, while the effect of GAS is small on either scale and its change is not robust to market weighting. Of 29,782 stock-year fits, 1,412 were flagged by the optimizer. A second optimizer applied to 180 of the fits improved the mean training likelihood by a median of zero among unflagged fits (largest case 0.0033 per day) and by at most 0.0007 per day among the seven flagged ones. The predeclared rule for calling the tail cost removed is met by a narrow margin, but since the remaining cost excludes zero we describe it as reduced. [Results](../expansion/range/RESULTS-range.md)
+
+### I.2 Training shape on the tail loss
+
+Fitting the shape parameter to FZ0 instead of the likelihood is a natural response to the conflict between the two scores. In US development data for 2013–2026 it lowered 99% FZ0 by about 0.009. The predeclared confirmation on 379 stocks in Canada, India, South Korea and Brazil gave +0.00259 [−0.00718, +0.01406] for fixed shape trained on the 99% loss and +0.00768 [−0.00115, +0.01887] for dynamic shape trained on the 97.5% loss, so neither hypothesis is supported. [Confirmatory results](../expansion/v7/v7-confirm/RESULTS.md)
+
+A more restricted version shifts all stocks' fixed shape parameters by one common amount per market-year, chosen on the training tail loss. On the range-based scale it changes 99% FZ0 by −0.00223 [−0.00349, −0.00110] in the pooled sample. The gain comes entirely from 2011 onward and disappears when the 1% most favorable dates are removed, so we treat it as suggestive. In the 2021–2026 US sample with implied volatility, the same one-parameter shift is not distinguishable at 99% from a recurrent neural network trained on the same loss (network minus shift +0.00045 [−0.00313, +0.00465]). [Tail-training comparison](../expansion/tailfix/RESULTS-tailfix.md)
+
 ## References
 
 - Blazsek, S., & Monteros, L. A. (2017). Dynamic conditional score models of degrees of freedom: filtering with score-driven heavy tails. *Applied Economics*, 49(53), 5426–5440. <https://doi.org/10.1080/00036846.2017.1307935>
@@ -428,5 +477,6 @@ All 480 individual VaR/ES precision records passed their gates. GAS minus fixed 
 - Harvey, A. C. (2013). *Dynamic models for volatility and heavy tails: With applications to financial and economic time series*. Cambridge University Press. <https://doi.org/10.1017/CBO9781139540933>
 - Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. *Journal of Derivatives*, 3(2), 73–84. <https://doi.org/10.3905/jod.1995.407942>
 - McNeil, A. J., & Frey, R. (2000). Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach. *Journal of Empirical Finance*, 7(3–4), 271–300. <https://doi.org/10.1016/S0927-5398(00)00012-8>
+- Parkinson, M. (1980). The extreme value method for estimating the variance of the rate of return. *Journal of Business*, 53(1), 61–65. <https://doi.org/10.1086/296071>
 - Patton, A. J., Ziegel, J. F., & Chen, R. (2019). Dynamic semiparametric models for expected shortfall (and Value-at-Risk). *Journal of Econometrics*, 211(2), 388–413. <https://doi.org/10.1016/j.jeconom.2018.10.008>
 - Salinas, D., Flunkert, V., Gasthaus, J., & Januschowski, T. (2020). DeepAR: Probabilistic forecasting with autoregressive recurrent networks. *International Journal of Forecasting*, 36(3), 1181–1191. <https://doi.org/10.1016/j.ijforecast.2019.07.001>

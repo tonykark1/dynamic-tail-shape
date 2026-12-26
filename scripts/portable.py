@@ -31,12 +31,12 @@ def portable(pdf):
     c.drawString(48,744,'The paths below are relative to the project root. Open paper/manuscript.md for direct links.')
     c.drawString(48,728,'The separate forecast archive is not included. The reported estimates are in the tables listed here.')
     c.setFont('Helvetica-Bold',9);c.drawString(48,692,'PAGES');c.drawString(114,692,'PROJECT FILE OR DIRECTORY')
-    ys={}
+    ys={};step=min(31,600/max(1,len(paths)))
     for j,path in enumerate(paths):
-        y=667-j*31
-        assert y>60
+        y=667-j*step
+        assert y>50
         ys[path]=y
-        c.setStrokeColorRGB(.8,.85,.82);c.line(48,y+15,546,y+15)
+        c.setStrokeColorRGB(.8,.85,.82);c.line(48,y+step/2,546,y+step/2)
         c.setFont('Helvetica',9);c.drawString(48,y,', '.join(str(i) for i in sorted({i+1 for i,_,n in pending if n==path})))
         c.setFont('Courier',min(9,425/(.6*len(path))));c.drawString(114,y,path)
     c.save()

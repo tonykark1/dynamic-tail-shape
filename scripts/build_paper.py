@@ -10,6 +10,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 import markdown
@@ -88,9 +90,18 @@ def render_pdf(html: Path) -> Path:
     if exe is None:
         sys.exit("No Edge/Chrome found; open paper/manuscript.html and print to PDF instead.")
     pdf = PAPER / "manuscript.pdf"
-    subprocess.run([exe, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
-                    "--virtual-time-budget=15000", f"--print-to-pdf={pdf}", html.resolve().as_uri()],
-                   check=True, capture_output=True, timeout=180)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:   # own profile, so a running browser is not reused
+        new = Path(tmp) / "new.pdf"
+        subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
+                        "--virtual-time-budget=20000", f"--user-data-dir={Path(tmp) / 'profile'}", f"--print-to-pdf={new}", html.resolve().as_uri()],
+                       check=True, capture_output=True, timeout=180)
+        for _ in range(120):   # Edge can return before the file is complete
+            if new.exists() and new.read_bytes()[-1024:].rstrip().endswith(b"%%EOF"):
+                break
+            time.sleep(.5)
+        else:
+            sys.exit("The browser produced no PDF; manuscript.pdf was left unchanged.")
+        shutil.copyfile(new, pdf)
     from portable import portable
     portable(pdf)
     return pdf

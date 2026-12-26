@@ -71,3 +71,54 @@ paper/manuscript.html
 
 # External cross-check: per-day sigma paths reveal returns
 crosscheck/*.local.csv
+
+# v9 LSTM run outputs (large, regenerable)
+expansion/v9-lstm/inputs/
+expansion/v9-lstm/runs/
+expansion/v9-lstm/logs/
+expansion/v9-lstm/*/*.nu.bin
+expansion/v9-lstm/**/inputs/
+expansion/v9-lstm/**/runs/
+expansion/v9-lstm/**/logs/
+expansion/v9-lstm/**/scores/
+expansion/v9-lstm/**/*.nu.bin
+
+# Multi-horizon study run outputs (aggregates are committed separately)
+expansion/horizons/logs/
+expansion/horizons/STATUS.json*
+expansion/horizons/*.out
+expansion/horizons/*.err
+expansion/horizons/launch-horizons.log
+expansion/impdens/stage*/
+expansion/impdens/*.out
+expansion/impdens/*.err
+expansion/impdens/launch-impdens.log
+expansion/straddle/data/
+expansion/straddle/positions*
+expansion/straddle/*.out
+expansion/straddle/*.err
+
+# GARCH-X study: per-year stages and LSTM inputs/runs are local only
+expansion/garchx/stage*/
+expansion/garchx/lstm-*/
+expansion/garchx/*.log
+expansion/garchx/worker-*
+expansion/tailfix/stage*/
+expansion/tailfix/worker-*
+
+# Range study: provider-derived ranges, stages and logs are local only
+expansion/range/data/
+expansion/range/stage/
+expansion/range/logs/
+expansion/range/*.log
+expansion/range/*.out
+expansion/range/*.err
+expansion/garchx/v2r-*
+expansion/range/posthoc/
+
+# Forward test: provider data, stored fits with returns and scores are local; parameters, hashes and results are committed
+expansion/forward/*/*.rds
+expansion/forward/logs/
+expansion/forward/fit-*/
+expansion/forward/q*-*/
+expansion/forward/end-*/

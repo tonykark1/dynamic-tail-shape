@@ -14,7 +14,7 @@ Updating Student-t tail shape improved one-day density forecasts and worsened 99
 |---|---|
 | **Purpose** | Test when updating Student-t tail shape (fixed, GAS-updated, or jointly filtered with scale) improves one-day equity VaR/ES forecasts, and where any density gain comes from. |
 | **Intended use** | Research evidence and a reproducible benchmark for model validators and researchers, and reference code for GAS shape filtering and FZ0 scoring. |
-| **Out of scope** | Production VaR/ES or regulatory capital (capital figures are ex post proxies), trading signals, horizons beyond one day, and portfolio aggregation (descriptive only). |
+| **Out of scope** | Production VaR/ES or regulatory capital (capital figures are ex post proxies), trading signals, horizons beyond one day (retrospective checks only), and portfolio aggregation (descriptive only). |
 | **Data** | Daily Yahoo Finance adjusted closes, not redistributed: current constituents of US, European, Asia-Pacific and other equity indices, plus ETFs and crypto. Rolling 1,000-day training windows with yearly origins. |
 | **Key assumptions** | Two-stage design: GJR-GARCH(1,1) or EWMA volatility first, then a unit-variance Student-t shape on standardized residuals. GAS coefficients (A, B) are pooled per panel-year, and parameters are frozen through each test year. |
 | **Known weaknesses** | Survivorship bias (F9). Every model over-breaches at 99% (F8). Some results are retrospective (F10), and some pooled claims depend on weighting (F7). GJR estimates depend on the fitting package when the likelihood is flat (F11). |
@@ -60,6 +60,8 @@ Log score, GAS - fixed: -0.00027   (higher is better)
 Higher log score means a better density forecast. Higher FZ0 means worse joint VaR/ES performance. The European and Asia-Pacific contrasts also retain positive intervals after the prespecified Bonferroni adjustment. [US estimates](expansion/long-v1/summary.csv) · [European estimates](expansion/intl-v1/contrasts-v5.csv) · [Asia-Pacific estimates](expansion/intl-v1/extension/RESULTS-extension.md)
 
 - **Volatility filtering matters.** With pooled shape coefficients in both designs, joint filtering reduces the estimated density gain from dynamic shape by about 94% in the retrospective US follow-up, 86% in the predeclared European test and 93% in the predeclared Asia-Pacific test. The attenuation describes the models tested. [US pooled comparison](expansion/long-v1/v3/pooled/RESULTS-pooled.md) · [European comparison](expansion/intl-v1/RESULTS-v5.md)
+- **Better volatility shrinks the tail cost.** Adding the daily high–low range to the volatility model lowers 99% FZ0 by 0.02948 across 17 markets, about nine times the shape effect. On that scale the tail cost of dynamic shape falls from +0.00337 to +0.00108. This comparison is retrospective. [Range results](expansion/range/RESULTS-range.md)
+- **Training shape on the tail loss did not carry over to new markets.** It helped in US development data and failed its predeclared test in Canada, India, South Korea and Brazil. [Confirmatory results](expansion/v7/v7-confirm/RESULTS.md)
 - **Calibration and capital move little when shape changes.** US GJR breaches rise from 1.22% to 1.24% against a 1% target. The illustrative ex post capital proxy falls by 0.11% relative to fixed shape. [Retrospective backtests](expansion/v6/RESULTS-v6.md)
 - **The tail result has limits.** The pooled cross-asset and separate Greek tests leave the 99% effect uncertain. The Greek panel has 19 stocks and 264 stock-years. [Cross-asset results](expansion/cross-asset-v1/v4/RESULTS-v4.md) · [Greek results](expansion/v6/RESULTS-v6-greece.md)
 
@@ -161,7 +163,7 @@ Scope and intended use: this is a research study comparing one-day equity VaR/ES
 
 ## Limitations
 
-The stock panels use current constituents and automated intake screens. Survivorship and revised historical prices limit generalization. The predeclared tests extend coverage to previously unscored dates or instruments, subject to the logged deviations. A prospective test remains open. See [the paper’s scope and conclusion](paper/manuscript.md#6-scope-and-conclusion) and [the limitations notes](docs/limitations.md).
+The stock panels use current constituents and automated intake screens. Survivorship and revised historical prices limit generalization. The predeclared tests extend coverage to previously unscored dates or instruments, subject to the logged deviations. A [forward test on 2027–2031 data](expansion/PROTOCOL-forward-2027.md) was frozen in December 2026 and has no results yet. See [the paper’s scope and conclusion](paper/manuscript.md#7-scope-and-conclusion) and [the limitations notes](docs/limitations.md).
 
 ## Related work
 

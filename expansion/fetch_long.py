@@ -23,9 +23,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("EXP_OUT", ROOT / "expansion" / "long-v1"))
 RAW = OUT / "raw"
-URL = ("https://query1.finance.yahoo.com/v8/finance/chart/{v}?period1=631152000&period2=1794355200"
-       "&interval=1d&events=div%2Csplits&includeAdjustedClose=true")
-END = "2026-11-10"
+URL = ("https://query1.finance.yahoo.com/v8/finance/chart/{v}?period1=631152000&period2=@P2@"
+       "&interval=1d&events=div%2Csplits&includeAdjustedClose=true").replace("@P2@", os.environ.get("EXP_PERIOD2", "1794355200"))
+END = os.environ.get("EXP_END", "2026-11-10")   # the forward test sets EXP_END and EXP_PERIOD2; defaults reproduce earlier studies
 # v5 (international): local calendar, currencies and exchange-suffixed symbols. Defaults reproduce v2 and v4 exactly.
 TZ = os.environ.get("EXP_TZ", "America/New_York")
 REF = os.environ.get("EXP_REF", "KO")
