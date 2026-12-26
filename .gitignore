@@ -123,3 +123,8 @@ expansion/forward/fit-*/
 expansion/forward/q*-*/
 expansion/forward/end-*/
 expansion/forward/*/screened/voided-*.csv
+
+# Markov-switching study: per-year stages and logs are local only
+expansion/msgarch/stage*/
+expansion/msgarch/logs/
+expansion/msgarch/*.log
